@@ -1,0 +1,30 @@
+# security-review.net
+
+Site vitrine de [Security Review](https://github.com/sec-review/security-review), en anglais (`/`)
+et en français (`/fr/`). Pages statiques, sans dépendance, sans cookie ni ressource externe.
+
+```bash
+python3 build.py                                  # construit dist/
+python3 -m http.server -b 127.0.0.1 -d dist 8000  # aperçu sur http://127.0.0.1:8000/fr/
+python3 -m unittest discover -s tests -t .        # tests
+```
+
+| Pour changer | Modifiez |
+|---|---|
+| Un texte ou une page | `src/pages/*.html` : `[[English||Français]]`, les deux langues côte à côte |
+| L'en-tête, le menu, le pied de page | `src/layout.html` |
+| La version affichée et les nouveautés | `src/site.json`, à chaque version publiée |
+| Une intégration | `src/integrations.json` |
+| Le style, les couleurs | `src/static/style.css` (identité Cobalt) |
+
+Les chiffres (règles, checklists, OWASP Benchmark) viennent de la documentation et de
+`default_rules.toml` du dépôt principal : mettez-les à jour ensemble.
+
+## Publication
+
+`.github/workflows/site.yml` publie sur GitHub Pages à chaque push sur la branche par défaut.
+À faire une fois : **Settings → Pages → Source : GitHub Actions**, domaine personnalisé
+`security-review.net`, et les enregistrements DNS du domaine vers GitHub Pages.
+
+La structure s'inspire de home-assistant.io ; aucun contenu n'en est repris (licence CC BY-NC-SA).
+Polices sous licence SIL OFL (`src/static/fonts/`).

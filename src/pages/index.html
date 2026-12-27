@@ -1,0 +1,176 @@
+<!-- title: [[Security Review – AI-assisted security code review||Security Review – Revue de code sécurité assistée par l'IA]]
+description: [[Open source MCP server that turns GitHub Copilot, Claude or Codex into a security reviewer that follows your rules. People keep the final say.||Serveur MCP open source qui fait de GitHub Copilot, Claude ou Codex un relecteur sécurité qui suit vos règles. Les personnes gardent le dernier mot.]] -->
+<section class="hero">
+  <div class="wrap">
+    <h1>[[Your AI writes the code. Have it check the security too.||Votre IA écrit le code. <span class="nowrap">Faites-lui</span> aussi vérifier la sécurité.]]</h1>
+    <p class="lead">[[Security Review is an open source MCP server. It gives GitHub Copilot, Claude or Codex your rules, a review method and a memory. Your team keeps the final say.||Security Review est un serveur MCP open source. Il donne à GitHub Copilot, Claude ou Codex vos règles, une méthode de revue et une mémoire. Votre équipe garde le dernier mot.]]</p>
+    <p class="actions"><a class="pill" href="{{base}}/get-started/">[[Get started||Démarrer]]</a> <a class="ghost" href="{{base}}/integrations/">[[Browse the integrations||Parcourir les intégrations]]</a></p>
+
+    <div class="demo" id="demo" data-step="1" role="group" aria-label="[[Example of a review||Exemple de revue]]">
+      <div class="editor">
+        <p class="file">orders/repository.py</p>
+        <pre><code><span class="ln">40</span><b>def</b> search(self, term):
+<span class="ln">41</span>    cur = self.db.cursor()
+<span class="bad s1"><span class="ln">42</span>    cur.execute(f"SELECT * FROM orders
+<span class="ln">43</span>      WHERE label LIKE '%{term}%'")</span><span class="good s2 s3"><span class="ln">42</span>    cur.execute("SELECT * FROM orders
+<span class="ln">43</span>      WHERE label LIKE %s", (f"%{term}%",))</span><span class="ln">44</span>    <b>return</b> cur.fetchall()</code></pre>
+        <div class="finding">
+          <p><span class="sev">[[High||Haute]]</span> <span>PY-005 · CWE-89</span></p>
+          <p class="finding-title">[[SQL built with string formatting||SQL construit par formatage de chaîne]]</p>
+        </div>
+      </div>
+      <div class="chat">
+        <p class="me">[[Review the security of my changes||Relis mes changements côté sécurité]]</p>
+        <ul class="calls">
+          <li>scan_changes</li>
+          <li>get_review_checklist</li>
+          <li>save_security_report</li>
+        </ul>
+        <div aria-live="polite">
+          <p class="s1">[[The search term goes straight into the SQL query. I recorded one finding.||Le terme recherché entre tel quel dans la requête SQL. J'ai enregistré un finding.]]</p>
+          <p class="s2">[[Fixed with a bound parameter. I can only propose to close the finding: a person must approve.||Corrigé avec un paramètre lié. Je peux seulement proposer de clore le finding : une personne doit approuver.]]</p>
+          <p class="s3">[[Fix approved by your team. The audit log keeps the decision.||Correction approuvée par votre équipe. Le journal d'audit garde la décision.]]</p>
+        </div>
+        <p class="demo-actions">
+          <button type="button" class="s1" data-go="2">[[Ask for the fix||Demander la correction]]</button>
+          <button type="button" class="s2" data-go="3">[[Approve as a reviewer||Approuver en tant que relecteur]]</button>
+          <button type="button" class="s3 again" data-go="1">[[Replay||Rejouer]]</button>
+        </p>
+      </div>
+      <p class="gate"><strong>[[Merge gate||Gate de fusion]]</strong>
+        <span class="s1 s2 blocked">[[Blocked: 1 open high finding||Bloquée : 1 finding de sévérité haute ouvert]]</span>
+        <span class="s3 passed">[[Passed: nothing left open||Réussie : plus rien d'ouvert]]</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="news" aria-label="[[Latest releases||Dernières versions]]">
+  <div class="wrap">
+    <h2>[[What's new||Nouveautés]]</h2>
+    <ul>
+{{news}}
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="features">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[A reviewer that works from your checklist||Un relecteur qui suit votre checklist]]</h2>
+      <p>[[Left alone, an assistant forgets checks, invents its criteria and leaves no trace. Security Review gives every assistant in the company the same demanding method.||Livré à lui-même, un assistant oublie des vérifications, invente ses critères et ne laisse aucune trace. Security Review donne à tous les assistants de l'entreprise la même méthode exigeante.]]</p>
+    </div>
+    <div class="bento">
+      <article class="tile wide cobalt">
+        <h3>[[Finds what matters||Trouve ce qui compte]]</h3>
+        <p>[[The scan points at suspicious lines. The assistant then reads the code and confirms or dismisses each lead.||Le scan désigne les lignes suspectes. L'assistant lit ensuite le code et confirme ou écarte chaque piste.]]</p>
+        <dl class="figures">
+          <div><dt>[[pattern rules||règles par motifs]]</dt><dd>260+</dd></div>
+          <div><dt>[[OpenGrep rules, 165 of them following the data||règles OpenGrep, dont 165 suivent la donnée]]</dt><dd>297</dd></div>
+          <div><dt>[[points to check by reading||points à vérifier par la lecture]]</dt><dd>200+</dd></div>
+        </dl>
+        <a href="{{docs}}/review/">[[How a review works||Fonctionnement d'une revue]]</a>
+      </article>
+      <article class="tile amber">
+        <h3>[[Your standards, before the first line||Vos normes, avant la première ligne]]</h3>
+        <p>[[The assistant reads your development standards before it codes. Change one in the web interface and every assistant receives it, with no restart.||L'assistant lit vos normes de développement avant de coder. Modifiez-en une dans l'interface web : tous les assistants la reçoivent, sans redémarrage.]]</p>
+        <a href="{{docs}}/review/standards/">[[Development standards||Normes de développement]]</a>
+      </article>
+      <article class="tile full shot">
+        <div>
+          <h3>[[People decide, not the AI||Les personnes décident, pas l'IA]]</h3>
+          <p>[[An assistant never closes a finding. A signed-in person marks it fixed, accepts the risk or dismisses it, and the audit log keeps the decision. An accepted risk also carries a reason and an expiry date, as your policy requires.||Un assistant ne ferme jamais un finding. Une personne connectée le déclare corrigé, accepte le risque ou l'écarte, et le journal d'audit garde la décision. Un risque accepté porte aussi un motif et une date d'expiration, selon votre politique.]]</p>
+          <a href="{{docs}}/usage/triage/">[[Triage of findings||Triage des findings]]</a>
+        </div>
+        <picture><source srcset="/img/findings-{{lang}}-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/findings-{{lang}}-light.webp" width="1600" height="1000" loading="lazy" alt="[[Findings page: each finding with its severity, file, rule and recommendation||Page Findings : chaque finding avec sa sévérité, son fichier, sa règle et sa recommandation]]"></picture>
+      </article>
+      <article class="tile ink">
+        <h3>[[Stops a risky merge||Arrête une fusion à risque]]</h3>
+        <p>[[In your pipeline, the gate fails while serious findings stay open. It can judge the whole project or only what a pull request brings.||Dans votre pipeline, la gate échoue tant que des findings graves restent ouverts. Elle juge tout le projet, ou seulement ce qu'apporte une pull request.]]</p>
+        <pre><code>$ security-review-ci gate --project orders-api
+RESULT: BLOCKED</code></pre>
+        <a href="{{docs}}/review/gate/">[[The CI/CD gate||La gate CI/CD]]</a>
+      </article>
+      <article class="tile sky">
+        <h3>[[Vulnerable dependencies||Dépendances vulnérables]]</h3>
+        <p>[[Manifests, lockfiles and SBOMs are compared with the OSV database, imported on your server. No Internet access needed at scan time.||Manifestes, lockfiles et SBOM sont comparés à la base OSV, importée sur votre serveur. Aucun accès à Internet pendant le scan.]]</p>
+        <a href="{{docs}}/review/analysis/dependencies/">[[Dependency analysis||Analyse des dépendances]]</a>
+      </article>
+      <article class="tile plain">
+        <h3>[[Traps set for assistants||Pièges tendus aux assistants]]</h3>
+        <p>[[A file can hide instructions aimed at the AI that reads it. Security Review detects invisible characters and hidden orders.||Un fichier peut cacher des instructions destinées à l'IA qui le lit. Security Review détecte les caractères invisibles et les ordres dissimulés.]]</p>
+        <a href="{{docs}}/review/analysis/read-guard/">[[Prompt injection||Injection de prompt]]</a>
+      </article>
+      <article class="tile full shot flip">
+        <div>
+          <h3>[[Ready for the auditor||Prêt pour l'auditeur]]</h3>
+          <p>[[Each project is read against the OWASP Top 10 and the Cyber Resilience Act, with what was checked and what was not. Export the summary as a PDF.||Chaque projet est lu au regard de l'OWASP Top 10 et du Cyber Resilience Act, avec ce qui a été contrôlé et ce qui ne l'a pas été. Exportez la synthèse en PDF.]]</p>
+          <a href="{{docs}}/usage/projects/">[[Project pages||Pages d'un projet]]</a>
+        </div>
+        <picture><source srcset="/img/frameworks-{{lang}}-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/frameworks-{{lang}}-light.webp" width="1600" height="1000" loading="lazy" alt="[[Security frameworks page: state of each OWASP Top 10 requirement||Page Référentiels de sécurité : état de chaque exigence de l'OWASP Top 10]]"></picture>
+      </article>
+    </div>
+    <p class="caption">[[Screenshots of the web interface, with fictitious data.||Captures de l'interface web, avec des données fictives.]]</p>
+  </div>
+</section>
+
+<section class="band privacy">
+  <div class="wrap split">
+    <div>
+      <h2>[[Your findings stay on your servers||Vos findings restent sur vos serveurs]]</h2>
+      <p class="lead">[[You host Security Review yourself. By default its MCP server opens no outgoing connection, and secrets are masked before anything is stored.||Vous hébergez Security Review vous-même. Par défaut, son serveur MCP n'ouvre aucune connexion sortante, et les secrets sont masqués avant tout enregistrement.]]</p>
+      <p>[[The code your assistant reads still goes to the AI provider you chose, as it does today.||Le code que lit votre assistant part toujours chez le fournisseur d'IA que vous avez choisi, comme aujourd'hui.]]</p>
+      <a href="{{docs}}/reference/security/">[[Security guarantees and limits||Garanties et limites de sécurité]]</a>
+    </div>
+    <ul class="ticks">
+      <li>[[Installs offline||S'installe hors ligne]]</li>
+      <li>[[Single sign-on with OpenID Connect||Authentification unique OpenID Connect]]</li>
+      <li>[[Roles and permissions per project||Rôles et droits par projet]]</li>
+      <li>[[Tokens that expire, stored as hashes||Jetons qui expirent, stockés sous forme d'empreintes]]</li>
+      <li>[[Audit log, forwarded to syslog||Journal d'audit, transmis à syslog]]</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[Works with the tools you have||Fonctionne avec vos outils]]</h2>
+      <p>[[No new editor, no new pipeline. Security Review joins the ones your teams use.||Ni nouvel éditeur, ni nouveau pipeline. Security Review rejoint ceux de vos équipes.]]</p>
+    </div>
+    <dl class="tools">
+      <div><dt>[[Assistants and editors||Assistants et éditeurs]]</dt><dd>GitHub Copilot, Claude Code, Codex, VS Code, IntelliJ</dd></div>
+      <div><dt>[[Languages||Langages]]</dt><dd>Python, Java, TypeScript, Go, C#, Rust, PHP, Ruby, Kotlin</dd></div>
+      <div><dt>CI/CD</dt><dd>GitHub Actions, GitLab CI, Jenkins, Azure Pipelines</dd></div>
+      <div><dt>[[Trackers||Suivi]]</dt><dd>Jira, ServiceNow, GitHub, GitLab</dd></div>
+    </dl>
+    <p><a class="pill solid" href="{{base}}/integrations/">[[See all {{integration_count}} integrations||Voir les {{integration_count}} intégrations]]</a></p>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap split">
+    <div>
+      <h2>[[Measured, limits included||Mesuré, limites comprises]]</h2>
+      <p>[[The scan is measured on the OWASP Benchmark. The score is the share of real flaws found, minus the share of false alarms: a tool that reports everything, or nothing, gets 0%.||Le scan est mesuré sur l'OWASP Benchmark. Le score est la part de vraies failles trouvées, moins la part de fausses alertes : un outil qui signale tout, ou rien, obtient 0 %.]]</p>
+      <p>[[A scan does not see business logic or a missing permission check. That is the work of the assistant, guided by the checklists, and of your reviewers.||Un scan ne voit ni la logique métier ni un contrôle d'accès absent. C'est le travail de l'assistant, guidé par les checklists, et de vos relecteurs.]]</p>
+      <a href="{{docs}}/reference/detection-benchmark/">[[Method and full results||Méthode et résultats complets]]</a>
+    </div>
+    <div class="bars">
+      <h3>Java</h3>
+      <p><span>[[Scan alone||Scan seul]]</span><svg aria-hidden="true"><rect width="67%" height="100%" rx="6"/></svg><b>[[67%||67 %]]</b></p>
+      <p><span>[[With AI review*||Avec revue par l'IA*]]</span><svg aria-hidden="true"><rect width="85%" height="100%" rx="6"/></svg><b>[[85%||85 %]]</b></p>
+      <h3>Python</h3>
+      <p><span>[[Scan alone||Scan seul]]</span><svg aria-hidden="true"><rect width="45%" height="100%" rx="6"/></svg><b>[[45%||45 %]]</b></p>
+      <p><span>[[With AI review*||Avec revue par l'IA*]]</span><svg aria-hidden="true"><rect width="72%" height="100%" rx="6"/></svg><b>[[72%||72 %]]</b></p>
+      <p class="caption">[[*Estimate from a sample of 394 alerts sorted by an AI agent. Scan measured on 12 November 2026 with both engines.||*Estimation sur un échantillon de 394 alertes triées par un agent IA. Scan mesuré le 12 novembre 2026 avec les deux moteurs.]]</p>
+    </div>
+  </div>
+</section>
+
+<section class="band closing">
+  <div class="wrap">
+    <h2>[[Try it on your next change||Essayez-le sur votre prochain changement]]</h2>
+    <p class="lead">[[One file in your repository is enough to begin. It is free and open source, under the Apache 2.0 license.||Un seul fichier dans votre dépôt suffit pour commencer. C'est gratuit et open source, sous licence Apache 2.0.]]</p>
+    <p class="actions"><a class="pill" href="{{base}}/get-started/">[[Get started||Démarrer]]</a> <a class="ghost" href="{{repo}}">[[See the code on GitHub||Voir le code sur GitHub]]</a></p>
+  </div>
+</section>

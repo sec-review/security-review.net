@@ -1,0 +1,25 @@
+<!-- title: [[Integrations – Security Review||Intégrations – Security Review]]
+description: [[AI assistants, editors, languages, CI/CD pipelines and trackers that work with Security Review.||Les assistants IA, éditeurs, langages, pipelines CI/CD et outils de suivi qui fonctionnent avec Security Review.]] -->
+<section class="page-head">
+  <div class="wrap">
+    <h1>[[Integrations||Intégrations]]</h1>
+    <p class="lead">[[Security Review plugs into the assistant, the pipeline and the tracker you already use.||Security Review se branche sur l'assistant, le pipeline et l'outil de suivi que vous utilisez déjà.]]</p>
+    <div class="finder">
+      <label for="search">[[Search the integrations||Rechercher une intégration]]</label>
+      <input id="search" type="search" autocomplete="off" placeholder="[[Jenkins, Java, Jira...||Jenkins, Java, Jira...]]">
+      <div class="filters" role="group" aria-label="[[Category||Catégorie]]">
+        <button type="button" data-filter="" aria-pressed="true">[[All||Tout]]</button>
+        {{integration_filters}}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <p class="count" aria-live="polite"><span id="count">{{integration_count}}</span> [[integrations||intégrations]]</p>
+    <ul class="cards" id="cards">
+{{integration_cards}}
+    </ul>
+    <p id="empty" hidden>[[Nothing matches. Any tool can use the REST API of the Controller server, and you can write your own connector.||Aucun résultat. Tout outil peut utiliser l'API REST du serveur Controller, et vous pouvez écrire votre propre connecteur.]]</p>
+  </div>
+</section>

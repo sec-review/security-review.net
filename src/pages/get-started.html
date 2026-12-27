@@ -1,0 +1,86 @@
+<!-- title: [[Get started – Security Review||Démarrer – Security Review]]
+description: [[Try Security Review on your computer with one file, or deploy it for your team with Docker Compose.||Essayez Security Review sur votre poste avec un seul fichier, ou déployez-le pour votre équipe avec Docker Compose.]] -->
+<section class="page-head">
+  <div class="wrap">
+    <h1>[[Get started||Démarrer]]</h1>
+    <p class="lead">[[Try it alone on your computer, then share it with your team when you are convinced.||Essayez-le seul sur votre poste, puis partagez-le avec votre équipe une fois convaincu.]]</p>
+    <p class="actions"><a class="pill" href="#local">[[On my computer||Sur mon poste]]</a> <a class="ghost" href="#team">[[For my team||Pour mon équipe]]</a></p>
+  </div>
+</section>
+
+<section class="band" id="local">
+  <div class="wrap guide">
+    <div class="guide-intro">
+      <h2>[[On your computer||Sur votre poste]]</h2>
+      <p>[[Your assistant starts the server itself. No account, no token, no container: reports stay in a local SQLite database.||Votre assistant lance lui-même le serveur. Ni compte, ni jeton, ni conteneur : les rapports restent dans une base SQLite locale.]]</p>
+      <p class="note">[[This mode has no web interface, dependency check, OpenGrep analysis or full repository review. Those come with the team installation.||Ce mode n'a ni interface web, ni contrôle des dépendances, ni analyse OpenGrep, ni revue du dépôt complet. Ils viennent avec l'installation d'équipe.]]</p>
+      <p><a href="{{docs}}/getting-started/stdio/">[[Local mode in detail||Le mode local en détail]]</a></p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>[[Install uv||Installez uv]]</h3>
+        <p>[[<a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> downloads Security Review, and Python if it is missing.||<a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> télécharge Security Review, et Python s'il manque.]]</p>
+      </li>
+      <li>
+        <h3>[[Add this .mcp.json to your repository||Ajoutez ce .mcp.json à votre dépôt]]</h3>
+        <p>[[VS Code, GitHub Copilot and Claude Code all read it.||VS Code, GitHub Copilot et Claude Code le lisent tous.]]</p>
+        <pre data-copy="[[Copy||Copier]]" data-copied="[[Copied||Copié]]"><code>{
+  "mcpServers": {
+    "security-review": {
+      "type": "stdio",
+      "command": "uvx",
+      "args": ["--from", "security-review=={{version}}",
+               "security-review-mcp", "local"]
+    }
+  }
+}</code></pre>
+      </li>
+      <li>
+        <h3>[[Ask for a review||Demandez une revue]]</h3>
+        <p>[[In the chat of your assistant, run the <code>security-review</code> prompt or write “review the security of my changes”.||Dans le chat de votre assistant, lancez le prompt <code>security-review</code> ou écrivez « relis mes changements côté sécurité ».]]</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band tint" id="team">
+  <div class="wrap guide">
+    <div class="guide-intro">
+      <h2>[[For your team||Pour votre équipe]]</h2>
+      <p>[[One shared installation: assistants talk to the MCP server, people and pipelines to the Controller server. Both share a PostgreSQL database.||Une installation partagée : les assistants parlent au serveur MCP, les personnes et les pipelines au serveur Controller. Les deux partagent une base PostgreSQL.]]</p>
+      <p class="note">[[These plain HTTP addresses are for a trial. Turn on HTTPS before you open the server to a team.||Ces adresses en HTTP simple servent à un essai. Activez le HTTPS avant d'ouvrir le serveur à une équipe.]]</p>
+      <p><a href="{{docs}}/getting-started/deploy/">[[Full deployment guide, Kubernetes included||Guide de déploiement complet, Kubernetes compris]]</a></p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>[[Start the servers||Démarrez les serveurs]]</h3>
+        <p>[[In an empty folder, with Docker Compose. The last command shows the password of the <code>admin</code> account once.||Dans un dossier vide, avec Docker Compose. La dernière commande affiche une fois le mot de passe du compte <code>admin</code>.]]</p>
+        <pre data-copy="[[Copy||Copier]]" data-copied="[[Copied||Copié]]"><code>mkdir secreview &amp;&amp; cd secreview
+curl -fsSLO https://raw.githubusercontent.com/sec-review/security-review/master/examples/docker/docker-compose.yml
+(umask 077 &amp;&amp; printf 'POSTGRES_PASSWORD=%s\nSECREVIEW_SECRET_KEY=%s\n' "$(openssl rand -hex 24)" "$(openssl rand -hex 32)" &gt; .env)
+docker compose up -d --wait
+docker compose exec controller security-review-controller user reset-password admin</code></pre>
+      </li>
+      <li>
+        <h3>[[Turn on the sign-in of assistants||Activez la connexion des assistants]]</h3>
+        <p>[[Sign in at <code>http://127.0.0.1:8080/ui/</code>. On the <strong>General</strong> page, set the public URL of the Controller server to <code>http://127.0.0.1:8080</code>. On the <strong>Tokens</strong> page, set the MCP endpoint to <code>http://127.0.0.1:8000/mcp</code> and enable the OAuth sign-in.||Connectez-vous à <code>http://127.0.0.1:8080/ui/</code>. Sur la page <strong>Général</strong>, saisissez <code>http://127.0.0.1:8080</code> comme URL publique du serveur Controller. Sur la page <strong>Jetons</strong>, saisissez <code>http://127.0.0.1:8000/mcp</code> comme point d'accès MCP et activez la connexion OAuth.]]</p>
+      </li>
+      <li>
+        <h3>[[Connect each repository||Connectez chaque dépôt]]</h3>
+        <p>[[Commit this <code>.mcp.json</code>. The assistant opens the browser to sign in on first use: there is no token to copy.||Commitez ce <code>.mcp.json</code>. À la première utilisation, l'assistant ouvre le navigateur pour la connexion : aucun jeton à copier.]]</p>
+        <pre data-copy="[[Copy||Copier]]" data-copied="[[Copied||Copié]]"><code>{
+  "mcpServers": {
+    "security-review": {
+      "type": "http",
+      "url": "http://127.0.0.1:8000/mcp"
+    }
+  }
+}</code></pre>
+      </li>
+      <li>
+        <h3>[[Make reviews automatic||Rendez les revues automatiques]]</h3>
+        <p>[[Tell the assistant when to review in <a href="{{docs}}/getting-started/agents-md/">AGENTS.md</a>, then block risky merges with the <a href="{{docs}}/review/gate/">gate</a> in your pipeline.||Dites à l'assistant quand relire dans <a href="{{docs}}/getting-started/agents-md/">AGENTS.md</a>, puis bloquez les fusions à risque avec la <a href="{{docs}}/review/gate/">gate</a> de votre pipeline.]]</p>
+      </li>
+    </ol>
+  </div>
+</section>
