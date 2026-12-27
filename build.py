@@ -11,6 +11,7 @@ import json
 import re
 import shutil
 import sys
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).parent
@@ -120,6 +121,18 @@ def check(output: Path) -> None:
         raise BuildError("\n".join(problems))
 
 
+def security_txt(repository: str) -> str:
+    """Return the file that tells how to report a vulnerability (RFC 9116), valid for a year."""
+    expires = datetime.now(UTC).replace(microsecond=0) + timedelta(days=364)
+    return (
+        f"Contact: {repository}/security/advisories/new\n"
+        f"Expires: {expires:%Y-%m-%dT%H:%M:%SZ}\n"
+        "Preferred-Languages: en, fr\n"
+        f"Canonical: {SITE_URL}/.well-known/security.txt\n"
+        f"Policy: {repository}/security/policy\n"
+    )
+
+
 def build(output: Path) -> list[str]:
     """Build every page in every language and return their URLs."""
     site = json.loads((SOURCE / "site.json").read_text(encoding="utf-8"))
@@ -148,6 +161,8 @@ def build(output: Path) -> list[str]:
         encoding="utf-8",
     )
     (output / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+    (output / ".well-known").mkdir()
+    (output / ".well-known" / "security.txt").write_text(security_txt(site["repository"]), encoding="utf-8")
     check(output)
     return urls
 

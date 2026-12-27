@@ -15,6 +15,7 @@ class BuildTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output = Path(folder) / "dist"
             build.build(output)
+            self.assertIn("Contact: https://", (output / ".well-known" / "security.txt").read_text(encoding="utf-8"))
             english = {p.relative_to(output) for p in output.rglob("*.html") if "fr" not in p.relative_to(output).parts}
             french = {p.relative_to(output / "fr") for p in (output / "fr").rglob("*.html")}
             self.assertEqual(english, french)

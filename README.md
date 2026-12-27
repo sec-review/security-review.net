@@ -19,6 +19,7 @@ Dans VS Code : **Exécuter et déboguer** → **Website: preview (port 8100)**.
 | Une intégration | `src/integrations.json` (`url` et `link` : lien d'installation facultatif) |
 | Les liens vers les extensions VS Code et IntelliJ | `src/site.json` |
 | Le style, les couleurs | `src/static/style.css` (identité Cobalt) |
+| Le fichier `security.txt` (signalement d'une faille) | `security_txt` dans `build.py` ; valable un an, renouvelé à chaque publication |
 
 Le site répond lui-même aux questions du visiteur : ne renvoyez vers la documentation que depuis le
 pied de page et le guide de déploiement.
