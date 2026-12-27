@@ -54,7 +54,35 @@ description: [[Open source MCP server that turns GitHub Copilot, Claude or Codex
   </div>
 </section>
 
-<section class="band" id="features">
+<section class="band" id="engine">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[A predictable scan, an AI that sorts||Un scan prévisible, une IA qui trie]]</h2>
+      <p>[[A static analysis engine (SAST) never tires but raises false alarms. An AI reads well but forgets. Security Review makes them work together.||Un moteur d'analyse statique (SAST) ne se lasse jamais, mais lève de fausses alertes. Une IA lit bien, mais oublie. Security Review les fait travailler ensemble.]]</p>
+    </div>
+    <ol class="relay">
+      <li class="ink">
+        <h3>[[The SAST engine searches||Le moteur SAST cherche]]</h3>
+        <p>[[Same code, same rules, same result. It follows a value from the request to the dangerous call, from one file to another, and no AI is involved.||Même code, mêmes règles, même résultat. Il suit une valeur depuis la requête jusqu'à l'appel dangereux, d'un fichier à l'autre, sans aucune IA.]]</p>
+      </li>
+      <li class="cobalt">
+        <h3>[[The AI removes the false alarms||L'IA écarte les fausses alertes]]</h3>
+        <p>[[It reads the code around each alert, keeps the real flaws and explains them. Your team only sees what deserves its time.||Elle lit le code autour de chaque alerte, garde les vraies failles et les explique. Votre équipe ne voit que ce qui mérite son temps.]]</p>
+      </li>
+      <li class="amber">
+        <h3>[[A person decides||Une personne décide]]</h3>
+        <p>[[Fixed, accepted or false positive: once a finding is recorded, no AI can close it.||Corrigé, accepté ou faux positif : une fois un finding enregistré, aucune IA ne peut le clore.]]</p>
+      </li>
+    </ol>
+    <dl class="figures proof">
+      <div><dt>[[false alarms removed by the AI*||fausses alertes écartées par l'IA*]]</dt><dd>[[212 of 226||212 sur 226]]</dd></div>
+      <div><dt>[[real flaws kept*||vraies failles gardées*]]</dt><dd>[[167 of 168||167 sur 168]]</dd></div>
+    </dl>
+    <p class="caption">[[*394 alerts of the OWASP Benchmark, in Java and Python, drawn at random and sorted blind by an AI agent. The result depends on the model. The data-flow analysis comes with the team installation.||*394 alertes de l'OWASP Benchmark, en Java et en Python, tirées au hasard et triées à l'aveugle par un agent IA. Le résultat dépend du modèle. L'analyse des flux de données vient avec l'installation d'équipe.]] <a href="{{base}}/how-it-works/#measure">[[Results in detail||Résultats en détail]]</a></p>
+  </div>
+</section>
+
+<section class="band tint" id="features">
   <div class="wrap">
     <div class="intro">
       <h2>[[A reviewer that works from your checklist||Un relecteur qui suit votre checklist]]</h2>
@@ -69,18 +97,17 @@ description: [[Open source MCP server that turns GitHub Copilot, Claude or Codex
           <div><dt>[[OpenGrep rules, 165 of them following the data||règles OpenGrep, dont 165 suivent la donnée]]</dt><dd>297</dd></div>
           <div><dt>[[points to check by reading||points à vérifier par la lecture]]</dt><dd>200+</dd></div>
         </dl>
-        <a href="{{docs}}/review/">[[How a review works||Fonctionnement d'une revue]]</a>
+        <a href="{{base}}/how-it-works/">[[How a review works||Fonctionnement d'une revue]]</a>
       </article>
       <article class="tile amber">
         <h3>[[Your standards, before the first line||Vos normes, avant la première ligne]]</h3>
         <p>[[The assistant reads your development standards before it codes. Change one in the web interface and every assistant receives it, with no restart.||L'assistant lit vos normes de développement avant de coder. Modifiez-en une dans l'interface web : tous les assistants la reçoivent, sans redémarrage.]]</p>
-        <a href="{{docs}}/review/standards/">[[Development standards||Normes de développement]]</a>
       </article>
       <article class="tile full shot">
         <div>
           <h3>[[People decide, not the AI||Les personnes décident, pas l'IA]]</h3>
           <p>[[An assistant never closes a finding. A signed-in person marks it fixed, accepts the risk or dismisses it, and the audit log keeps the decision. An accepted risk also carries a reason and an expiry date, as your policy requires.||Un assistant ne ferme jamais un finding. Une personne connectée le déclare corrigé, accepte le risque ou l'écarte, et le journal d'audit garde la décision. Un risque accepté porte aussi un motif et une date d'expiration, selon votre politique.]]</p>
-          <a href="{{docs}}/usage/triage/">[[Triage of findings||Triage des findings]]</a>
+          <a href="{{base}}/triage/">[[Triage in detail||Le triage en détail]]</a>
         </div>
         <picture><source srcset="/img/findings-{{lang}}-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/findings-{{lang}}-light.webp" width="1600" height="1000" loading="lazy" alt="[[Findings page: each finding with its severity, file, rule and recommendation||Page Findings : chaque finding avec sa sévérité, son fichier, sa règle et sa recommandation]]"></picture>
       </article>
@@ -89,23 +116,41 @@ description: [[Open source MCP server that turns GitHub Copilot, Claude or Codex
         <p>[[In your pipeline, the gate fails while serious findings stay open. It can judge the whole project or only what a pull request brings.||Dans votre pipeline, la gate échoue tant que des findings graves restent ouverts. Elle juge tout le projet, ou seulement ce qu'apporte une pull request.]]</p>
         <pre><code>$ security-review-ci gate --project orders-api
 RESULT: BLOCKED</code></pre>
-        <a href="{{docs}}/review/gate/">[[The CI/CD gate||La gate CI/CD]]</a>
+        <a href="{{base}}/how-it-works/#gate">[[The CI/CD gate||La gate CI/CD]]</a>
       </article>
       <article class="tile sky">
         <h3>[[Vulnerable dependencies||Dépendances vulnérables]]</h3>
         <p>[[Manifests, lockfiles and SBOMs are compared with the OSV database, imported on your server. No Internet access needed at scan time.||Manifestes, lockfiles et SBOM sont comparés à la base OSV, importée sur votre serveur. Aucun accès à Internet pendant le scan.]]</p>
-        <a href="{{docs}}/review/analysis/dependencies/">[[Dependency analysis||Analyse des dépendances]]</a>
       </article>
       <article class="tile plain">
         <h3>[[Traps set for assistants||Pièges tendus aux assistants]]</h3>
         <p>[[A file can hide instructions aimed at the AI that reads it. Security Review detects invisible characters and hidden orders.||Un fichier peut cacher des instructions destinées à l'IA qui le lit. Security Review détecte les caractères invisibles et les ordres dissimulés.]]</p>
-        <a href="{{docs}}/review/analysis/read-guard/">[[Prompt injection||Injection de prompt]]</a>
+      </article>
+      <article class="tile full amber stores">
+        <div>
+          <h3>[[A security policy for each project||Une politique de sécurité par projet]]</h3>
+          <p>[[Decide how many findings a project may carry, how long it has to fix them, and what never gets through. The gate, the assistant and the editor all apply it.||Décidez combien de findings un projet peut porter, en combien de temps il les corrige, et ce qui ne passe jamais. La gate, l'assistant et l'éditeur l'appliquent tous.]]</p>
+          <a href="{{base}}/how-it-works/#policies">[[See three examples||Voir trois exemples]]</a>
+        </div>
+        <ul class="policy">
+          <li>[[Critical: <strong>none</strong>||Critique : <strong>aucun</strong>]]</li>
+          <li>[[Medium: <strong>10 at most, 90 days</strong>||Moyenne : <strong>10 au plus, 90 jours</strong>]]</li>
+          <li>[[Secrets: <strong>never</strong>||Secrets : <strong>jamais</strong>]]</li>
+        </ul>
+      </article>
+      <article class="tile full cobalt stores">
+        <div>
+          <h3>[[In VS Code and IntelliJ||Dans VS Code et IntelliJ]]</h3>
+          <p>[[The free extension underlines the findings of your branch in the file, shows the state of the gate, and hands a review or a fix to your assistant in one click.||L'extension gratuite souligne les findings de votre branche dans le fichier, affiche l'état de la gate et confie en un clic une revue ou une correction à votre assistant.]]</p>
+          <a href="{{base}}/editors/">[[Discover the extension||Découvrir l'extension]]</a>
+        </div>
+        <p class="store-links"><a class="pill" href="{{vscode}}">[[Install for VS Code||Installer pour VS Code]]</a> <a class="ghost" href="{{intellij}}">[[Install for IntelliJ||Installer pour IntelliJ]]</a></p>
       </article>
       <article class="tile full shot flip">
         <div>
           <h3>[[Ready for the auditor||Prêt pour l'auditeur]]</h3>
-          <p>[[Each project is read against the OWASP Top 10 and the Cyber Resilience Act, with what was checked and what was not. Export the summary as a PDF.||Chaque projet est lu au regard de l'OWASP Top 10 et du Cyber Resilience Act, avec ce qui a été contrôlé et ce qui ne l'a pas été. Exportez la synthèse en PDF.]]</p>
-          <a href="{{docs}}/usage/projects/">[[Project pages||Pages d'un projet]]</a>
+          <p>[[Each project is read against the OWASP Top 10 and the Cyber Resilience Act, with what was checked and what was not. Export a dated report as a PDF.||Chaque projet est lu au regard de l'OWASP Top 10 et du Cyber Resilience Act, avec ce qui a été contrôlé et ce qui ne l'a pas été. Exportez un rapport daté en PDF.]]</p>
+          <a href="{{base}}/audit/">[[Frameworks and audit report||Référentiels et rapport d'audit]]</a>
         </div>
         <picture><source srcset="/img/frameworks-{{lang}}-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/frameworks-{{lang}}-light.webp" width="1600" height="1000" loading="lazy" alt="[[Security frameworks page: state of each OWASP Top 10 requirement||Page Référentiels de sécurité : état de chaque exigence de l'OWASP Top 10]]"></picture>
       </article>
@@ -120,7 +165,7 @@ RESULT: BLOCKED</code></pre>
       <h2>[[Your findings stay on your servers||Vos findings restent sur vos serveurs]]</h2>
       <p class="lead">[[You host Security Review yourself. By default its MCP server opens no outgoing connection, and secrets are masked before anything is stored.||Vous hébergez Security Review vous-même. Par défaut, son serveur MCP n'ouvre aucune connexion sortante, et les secrets sont masqués avant tout enregistrement.]]</p>
       <p>[[The code your assistant reads still goes to the AI provider you chose, as it does today.||Le code que lit votre assistant part toujours chez le fournisseur d'IA que vous avez choisi, comme aujourd'hui.]]</p>
-      <a href="{{docs}}/reference/security/">[[Security guarantees and limits||Garanties et limites de sécurité]]</a>
+      <a href="{{base}}/security/">[[Security guarantees and limits||Garanties et limites de sécurité]]</a>
     </div>
     <ul class="ticks">
       <li>[[Installs offline||S'installe hors ligne]]</li>
@@ -154,7 +199,7 @@ RESULT: BLOCKED</code></pre>
       <h2>[[Measured, limits included||Mesuré, limites comprises]]</h2>
       <p>[[The scan is measured on the OWASP Benchmark. The score is the share of real flaws found, minus the share of false alarms: a tool that reports everything, or nothing, gets 0%.||Le scan est mesuré sur l'OWASP Benchmark. Le score est la part de vraies failles trouvées, moins la part de fausses alertes : un outil qui signale tout, ou rien, obtient 0 %.]]</p>
       <p>[[A scan does not see business logic or a missing permission check. That is the work of the assistant, guided by the checklists, and of your reviewers.||Un scan ne voit ni la logique métier ni un contrôle d'accès absent. C'est le travail de l'assistant, guidé par les checklists, et de vos relecteurs.]]</p>
-      <a href="{{docs}}/reference/detection-benchmark/">[[Method and full results||Méthode et résultats complets]]</a>
+      <a href="{{base}}/how-it-works/#measure">[[Results in detail||Résultats en détail]]</a>
     </div>
     <div class="bars">
       <h3>Java</h3>

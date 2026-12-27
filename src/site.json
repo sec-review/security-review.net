@@ -1,6 +1,8 @@
 {
   "version": "15.10.1",
   "repository": "https://github.com/sec-review/security-review",
+  "vscode": "https://marketplace.visualstudio.com/items?itemName=cyr-ius.security-review",
+  "intellij": "https://plugins.jetbrains.com/plugin/37497-security-review",
   "news": [
     {
       "version": "15.10.0",

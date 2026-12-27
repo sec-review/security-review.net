@@ -67,3 +67,21 @@ if (search) {
     });
   }
 }
+
+// Contact: the address is only decoded on a click, and appears in no page nor file in clear
+const mail = document.getElementById('mail');
+document.getElementById('mail-show')?.addEventListener('click', () => {
+  const code = [70, 73, 73, 92, 72, 73, 95, 108, 94, 75, 76, 69, 67, 91, 71, 77, 24, 68, 82, 78, 80, 95, 76, 18, 83, 91, 75];
+  const address = String.fromCharCode(...code.map((value, index) => value ^ (index + 37)));
+  const write = document.getElementById('mail-write');
+  document.getElementById('mail-address').textContent = address;
+  write.href = `mailto:${address}`;
+  mail.querySelector('.mail-ask').hidden = true;
+  mail.querySelector('.mail-shown').hidden = false;
+  write.focus();
+  const copy = document.getElementById('mail-copy');
+  copy.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(address);
+    copy.textContent = copy.dataset.copied;
+  });
+});

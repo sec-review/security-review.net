@@ -1,0 +1,115 @@
+<!-- title: [[OWASP, CRA and audit reports – Security Review||OWASP, CRA et rapports d'audit – Security Review]]
+description: [[See each project against the OWASP Top 10:2025 and the Cyber Resilience Act, and export a dated PDF report for your auditors.||Voyez chaque projet face à l'OWASP Top 10:2025 et au Cyber Resilience Act, et exportez un rapport PDF daté pour vos auditeurs.]] -->
+<section class="page-head">
+  <picture class="scene"><source srcset="/img/shield-1200.webp" media="(max-width: 1100px)"><img src="/img/shield-2200.webp" alt="" width="2200" height="1467"></picture>
+  <div class="wrap">
+    <h1>[[Show where you stand||Montrez où vous en êtes]]</h1>
+    <p class="lead">[[Each project is read against the OWASP Top 10 and the Cyber Resilience Act. One click makes the report for the auditor.||Chaque projet est lu face à l'OWASP Top 10 et au Cyber Resilience Act. Un clic crée le rapport pour l'auditeur.]]</p>
+    <p class="actions"><a class="pill" href="/files/security-review-report-example-{{lang}}.pdf">[[See an example (PDF)||Voir un exemple (PDF)]]</a> <a class="ghost" href="#frameworks">[[The two frameworks||Les deux référentiels]]</a></p>
+  </div>
+</section>
+
+<section class="band" id="report">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[A report an auditor can use||Un rapport utile à l'auditeur]]</h2>
+      <p>[[It says what was reviewed, on which commit and on which date, but also what was not checked.||Il dit ce qui a été relu, sur quel commit et à quelle date, mais aussi ce qui n'a pas été contrôlé.]]</p>
+    </div>
+    <div class="sheets">
+      <img src="/img/report-summary-{{lang}}.webp" width="900" height="1273" loading="lazy" alt="[[First page: identity of the reviewed code, findings by severity and requirements by state||Première page : identité du code examiné, findings par sévérité et exigences par état]]">
+      <img src="/img/report-owasp-{{lang}}.webp" width="900" height="1273" loading="lazy" alt="[[Results for the ten categories of the OWASP Top 10:2025||Résultats pour les dix catégories de l'OWASP Top 10:2025]]">
+      <img src="/img/report-cra-{{lang}}.webp" width="900" height="1273" loading="lazy" alt="[[Results for the requirements of the Cyber Resilience Act||Résultats pour les exigences du Cyber Resilience Act]]">
+    </div>
+    <p class="caption below">[[Pages of a report made by the application, with fictitious data. The full example has 8 pages.||Pages d'un rapport créé par l'application, avec des données fictives. L'exemple complet compte 8 pages.]] <a href="/files/security-review-report-example-{{lang}}.pdf">[[Open the example (PDF, 65 KB)||Ouvrir l'exemple (PDF, 65 Ko)]]</a></p>
+  </div>
+</section>
+
+<section class="band privacy">
+  <div class="wrap split">
+    <div>
+      <h2>[[You choose what leaves||Vous choisissez ce qui sort]]</h2>
+      <p class="lead">[[The PDF is created in your browser. Nothing is sent to another service, and the server keeps no copy.||Le PDF est créé dans votre navigateur. Rien n'est envoyé à un autre service, et le serveur n'en garde aucune copie.]]</p>
+      <p>[[The file is neither signed nor encrypted: send it through a channel that protects it.||Le fichier n'est ni signé ni chiffré : envoyez-le par un canal qui le protège.]]</p>
+    </div>
+    <ul class="ticks">
+      <li>[[Never the code, nor its location||Jamais le code, ni son emplacement]]</li>
+      <li>[[Never the reason of an accepted risk, nor its approver||Jamais le motif d'un risque accepté, ni son approbateur]]</li>
+      <li>[[The list of findings only if you tick the box||La liste des findings seulement si vous cochez la case]]</li>
+      <li>[[The URLs of the application only if you tick the box||Les URL de l'application seulement si vous cochez la case]]</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="frameworks">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[Two frameworks, requirement by requirement||Deux référentiels, exigence par exigence]]</h2>
+      <p>[[Each finding is placed by its CWE. A vulnerable dependency counts too.||Chaque finding est classé selon sa CWE. Une dépendance vulnérable compte aussi.]]</p>
+    </div>
+    <div class="frames">
+      <div>
+        <h3>OWASP Top 10:2025</h3>
+        <p>[[The ten most critical risks of web applications.||Les dix risques les plus critiques des applications web.]]</p>
+        <ul class="reqs">
+          <li><b>A01</b><span>[[Broken access control||Contrôles d'accès défaillants]]</span></li>
+          <li><b>A02</b><span>[[Security misconfiguration||Mauvaise configuration de sécurité]]</span></li>
+          <li><b>A03</b><span>[[Software supply chain failures||Défaillances de la chaîne d'approvisionnement logicielle]]</span></li>
+          <li><b>A04</b><span>[[Cryptographic failures||Défaillances cryptographiques]]</span></li>
+          <li><b>A05</b><span>[[Injection||Injection]]</span></li>
+          <li><b>A06</b><span>[[Insecure design||Conception non sécurisée]]</span></li>
+          <li><b>A07</b><span>[[Authentication failures||Défaillances d'authentification]]</span></li>
+          <li><b>A08</b><span>[[Software or data integrity failures||Défauts d'intégrité des logiciels ou des données]]</span></li>
+          <li><b>A09</b><span>[[Security logging and alerting failures||Défauts de journalisation et d'alerte]]</span></li>
+          <li><b>A10</b><span>[[Mishandling of exceptional conditions||Mauvaise gestion des conditions exceptionnelles]]</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Cyber Resilience Act</h3>
+        <p>[[The requirements on the product itself: Regulation (EU) 2024/2847, Annex I, Part I.||Les exigences sur le produit lui-même : règlement (UE) 2024/2847, annexe I, partie I.]]</p>
+        <ul class="reqs">
+          <li><b>a</b><span>[[No known exploitable vulnerability||Aucune vulnérabilité exploitable connue]]</span></li>
+          <li><b>b</b><span>[[Secure by default configuration||Configuration sécurisée par défaut]]</span></li>
+          <li><b>c</b><span>[[Vulnerabilities fixed by security updates*||Vulnérabilités corrigées par des mises à jour de sécurité*]]</span></li>
+          <li><b>d</b><span>[[Protection from unauthorised access||Protection contre les accès non autorisés]]</span></li>
+          <li><b>e</b><span>[[Confidentiality of the data||Confidentialité des données]]</span></li>
+          <li><b>f</b><span>[[Integrity of the data, commands and programs||Intégrité des données, commandes et programmes]]</span></li>
+          <li><b>g</b><span>[[Data minimisation||Minimisation des données]]</span></li>
+          <li><b>h</b><span>[[Availability of the essential functions||Disponibilité des fonctions essentielles]]</span></li>
+          <li><b>i</b><span>[[Limited impact on other devices and networks*||Impact limité sur les autres appareils et réseaux*]]</span></li>
+          <li><b>j</b><span>[[Limited attack surface||Surface d'attaque limitée]]</span></li>
+          <li><b>k</b><span>[[Reduced impact of an incident||Impact réduit d'un incident]]</span></li>
+          <li><b>l</b><span>[[Recording and monitoring of the activity||Enregistrement et surveillance de l'activité]]</span></li>
+          <li><b>m</b><span>[[Secure removal of the data by the user*||Suppression sécurisée des données par l'utilisateur*]]</span></li>
+        </ul>
+        <p class="caption below">[[*A review of the code cannot judge it: a person assesses it.||*Une revue de code ne peut pas la juger : une personne l'évalue.]]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[“Nothing found” is not “checked”||« Rien trouvé » n'est pas « contrôlé »]]</h2>
+      <p>[[Each requirement has one of five states. Only a review of the whole repository and a scan of the dependencies count as a check.||Chaque exigence a l'un de ces cinq états. Seuls une revue du dépôt complet et un scan des dépendances comptent comme un contrôle.]]</p>
+    </div>
+    <dl class="tools">
+      <div><dt>[[Open findings||Findings ouverts]]</dt><dd>[[At least one open finding breaks the requirement.||Au moins un finding ouvert enfreint l'exigence.]]</dd></div>
+      <div><dt>[[Checked, nothing open||Contrôlé, rien d'ouvert]]</dt><dd>[[Every linked point of the checklists was judged.||Tous les points de checklist liés ont été jugés.]]</dd></div>
+      <div><dt>[[Partly checked||Contrôlé en partie]]</dt><dd>[[Some points were skipped or could not be verified.||Des points ont été sautés ou n'ont pas pu être vérifiés.]]</dd></div>
+      <div><dt>[[Not checked||Non contrôlé]]</dt><dd>[[Nothing has looked at it yet.||Rien ne l'a encore examinée.]]</dd></div>
+      <div><dt>[[To assess by hand||À évaluer à la main]]</dt><dd>[[Out of reach of a review of the code.||Hors de portée d'une revue de code.]]</dd></div>
+    </dl>
+    <p class="note">[[<strong>This is not a certificate.</strong> The report prepares an audit, it does not declare conformity. For the CRA, the regulation links no CWE to its requirements: this mapping is our interpretation. The handling of vulnerabilities (Part II), the risk assessment and the technical documentation remain your work.||<strong>Ce n'est pas un certificat.</strong> Le rapport prépare un audit, il ne déclare pas la conformité. Pour le CRA, le règlement ne relie aucune CWE à ses exigences : cette correspondance est notre interprétation. La gestion des vulnérabilités (partie II), l'analyse de risques et la documentation technique restent à votre charge.]]</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>[[An audit coming up?||Un audit approche ?]]</h2>
+      <p>[[Install Security Review, run a review of the whole repository, then export the report.||Installez Security Review, lancez une revue du dépôt complet, puis exportez le rapport.]]</p>
+    </div>
+    <p class="actions"><a class="pill solid" href="{{base}}/get-started/#team">[[Get started||Démarrer]]</a> <a class="pill soft" href="{{base}}/contact/">[[Contact us||Nous contacter]]</a></p>
+  </div>
+</section>

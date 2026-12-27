@@ -1,0 +1,65 @@
+<!-- title: [[Triage of findings – Security Review||Triage des findings – Security Review]]
+description: [[Decide once, keep the trace: proposals of the assistant, accepted risks that expire, deadlines and repeated findings.||Décidez une fois, gardez la trace : propositions de l'assistant, risques acceptés qui expirent, délais et findings répétés.]] -->
+<section class="page-head">
+  <picture class="scene"><source srcset="/img/shield-1200.webp" media="(max-width: 1100px)"><img src="/img/shield-2200.webp" alt="" width="2200" height="1467"></picture>
+  <div class="wrap">
+    <h1>[[Decide once, keep the trace||Décidez une fois, gardez la trace]]</h1>
+    <p class="lead">[[The assistant prepares each case. A person settles it, and the decision follows from one review to the next.||L'assistant prépare chaque dossier. Une personne tranche, et sa décision est reprise d'une revue à l'autre.]]</p>
+    <p class="actions"><a class="pill" href="{{base}}/get-started/#team">[[Install it for a team||L'installer pour une équipe]]</a> <a class="ghost" href="{{base}}/audit/">[[Reports for auditors||Rapports pour les auditeurs]]</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="bento">
+      <article class="tile full shot card-shot">
+        <div>
+          <h2>[[The assistant proposes||L'assistant propose]]</h2>
+          <p>[[After a fix, it asks to close the finding and says why. You apply or reject. Until then, the gate stays closed.||Après une correction, il demande à clore le finding et dit pourquoi. Vous appliquez ou rejetez. D'ici là, la gate reste fermée.]]</p>
+        </div>
+        <img src="/img/triage-proposal-{{lang}}.webp" width="926" height="372" loading="lazy" alt="[[A finding with the proposal of an assistant, and two buttons: Apply and Reject||Un finding avec la proposition d'un assistant et deux boutons : Appliquer et Rejeter]]">
+      </article>
+      <article class="tile full shot flip card-shot">
+        <div>
+          <h2>[[An accepted risk has an end||Un risque accepté a une fin]]</h2>
+          <p>[[A reason, a date, an approver. After that date, the finding opens again and can block the merge. The least serious ones are accepted with one click.||Un motif, une date, un approbateur. Passé cette date, le finding s'ouvre de nouveau et peut bloquer la fusion. Les moins graves s'acceptent en un clic.]]</p>
+          <p>[[The limits are yours: an administrator can also allow acceptances without an end.||Les limites sont les vôtres : un administrateur peut aussi permettre des acceptations sans fin.]]</p>
+        </div>
+        <img src="/img/triage-acceptance-{{lang}}.webp" width="926" height="642" loading="lazy" alt="[[Form to accept a risk, with its reason and its expiry date||Formulaire pour accepter un risque, avec son motif et sa date d'expiration]]">
+      </article>
+    </div>
+    <p class="caption below">[[Screenshots of the web interface, with fictitious data.||Captures de l'interface web, avec des données fictives.]]</p>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[Less noise, review after review||Moins de bruit, revue après revue]]</h2>
+      <p>[[The same flaw reported ten times is still one flaw. Security Review recognizes it and keeps its history.||La même faille signalée dix fois reste une seule faille. Security Review la reconnaît et garde son historique.]]</p>
+    </div>
+    <dl class="tools">
+      <div><dt>[[Reported again||Signalé de nouveau]]</dt><dd>[[The new occurrence replaces the old one. A false positive or an accepted risk stays settled, even if the line has moved.||La nouvelle occurrence remplace l'ancienne. Un faux positif ou un risque accepté reste réglé, même si la ligne a bougé.]]</dd></div>
+      <div><dt>[[Fixed, then back||Corrigé, puis de retour]]</dt><dd>[[The finding opens again by itself.||Le finding s'ouvre de nouveau tout seul.]]</dd></div>
+      <div><dt>[[Severity||Sévérité]]</dt><dd>[[An analyst can raise it when the code is exposed, with a justification. Nobody can lower it below the report to pass the gate.||Un analyste peut la relever quand le code est exposé, avec une justification. Personne ne peut la baisser sous celle du rapport pour passer la gate.]]</dd></div>
+      <div><dt>[[Deadlines||Délais]]</dt><dd>[[Your policy sets how long a finding may stay open. The count starts at the first report, not at the last.||Votre politique fixe combien de temps un finding peut rester ouvert. Le compte part du premier rapport, pas du dernier.]]</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[Built for a long list||Prêt pour une longue liste]]</h2>
+      <p>[[Everything is on one page, for one project or for all of those you can read.||Tout tient sur une page, pour un projet ou pour tous ceux que vous pouvez lire.]]</p>
+    </div>
+    <div class="bento">
+      <article class="tile cobalt"><h3>[[Four views||Quatre vues]]</h3><p>[[Code, dependencies, proposals to check and accepted risks, each with its count.||Code, dépendances, propositions à vérifier et risques acceptés, chacune avec son nombre.]]</p></article>
+      <article class="tile sky"><h3>[[Several at once||Plusieurs à la fois]]</h3><p>[[Tick the findings and give one decision. It applies to all of them or to none.||Cochez les findings et donnez une seule décision. Elle s'applique à tous ou à aucun.]]</p></article>
+      <article class="tile amber"><h3>[[Without the mouse||Sans la souris]]</h3><p>[[Move, open, select and change a status from the keyboard.||Parcourez, ouvrez, sélectionnez et changez un statut au clavier.]]</p></article>
+      <article class="tile ink"><h3>[[Warned in time||Prévenu à temps]]</h3><p>[[Fourteen days before a risk expires, the interface and the gate tell you.||Quatorze jours avant la fin d'une acceptation, l'interface et la gate vous préviennent.]]</p></article>
+      <article class="tile plain"><h3>[[In your tracker||Dans votre outil de suivi]]</h3><p>[[Send a finding to Jira, ServiceNow, GitHub or GitLab. The decision stays in Security Review.||Envoyez un finding vers Jira, ServiceNow, GitHub ou GitLab. La décision reste dans Security Review.]]</p></article>
+      <article class="tile cobalt"><h3>[[A memory that lasts||Une mémoire qui dure]]</h3><p>[[Each decision goes to the audit log with its author. The comments on a risk cannot be edited or deleted.||Chaque décision va au journal d'audit avec son auteur. Les commentaires d'un risque ne peuvent être ni modifiés ni supprimés.]]</p></article>
+    </div>
+  </div>
+</section>

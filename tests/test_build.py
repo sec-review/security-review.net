@@ -25,6 +25,8 @@ class BuildTest(unittest.TestCase):
         pages = {
             "broken link": '<a href="/missing/">x</a>',
             "leftover": "[[only English]]",
+            "unknown anchor": '<a href="#missing">x</a>',
+            "email address": '<a href="mailto:someone@example.com">x</a>',
             "another site": '<script src="https://cdn.example.com/a.js"></script>',
         }
         for problem, page in pages.items():

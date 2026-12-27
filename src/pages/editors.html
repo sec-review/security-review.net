@@ -1,0 +1,92 @@
+<!-- title: [[VS Code and IntelliJ extensions – Security Review||Extensions VS Code et IntelliJ – Security Review]]
+description: [[See the findings of your branch in VS Code or IntelliJ, scan on save, and hand a review or a fix to your AI assistant.||Voyez les findings de votre branche dans VS Code ou IntelliJ, scannez à l'enregistrement et confiez une revue ou une correction à votre assistant IA.]] -->
+<section class="page-head">
+  <picture class="scene"><source srcset="/img/shield-1200.webp" media="(max-width: 1100px)"><img src="/img/shield-2200.webp" alt="" width="2200" height="1467"></picture>
+  <div class="wrap">
+    <h1>[[Security, where you code||La sécurité, là où vous codez]]</h1>
+    <p class="lead">[[The free extension shows the findings of your branch on the right line, and hands the reviews to your assistant.||L'extension gratuite affiche les findings de votre branche à la bonne ligne, et confie les revues à votre assistant.]]</p>
+    <p class="actions"><a class="pill" href="{{vscode}}">[[Install for VS Code||Installer pour VS Code]]</a> <a class="ghost" href="{{intellij}}">[[Install for IntelliJ||Installer pour IntelliJ]]</a></p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>[[The flaw is underlined, like a typo||La faille est soulignée, comme une faute de frappe]]</h2>
+      <p>[[Hover the line: you read why it is a problem, how to fix it, and its rule and CWE. No need to leave the file, nor to use an AI.||Survolez la ligne : vous lisez pourquoi c'est un problème, comment le corriger, sa règle et sa CWE. Sans quitter le fichier, et sans IA.]]</p>
+      <p>[[The status bar tells you whether the gate of the project passes, before the pipeline does.||La barre d'état vous dit si la gate du projet passe, avant que le pipeline ne le fasse.]]</p>
+    </div>
+    <figure class="ide">
+      <div class="ide-code">
+        <p class="file">orders/repository.py</p>
+        <pre><code><span class="ln">40</span><b>def</b> search(self, term):
+<span class="ln">41</span>    cur = self.db.cursor()
+<span class="ln">42</span>    <u>cur.execute(f"SELECT * FROM orders</u>
+<span class="ln">43</span>    <u>  WHERE label LIKE '%{term}%'")</u></code></pre>
+        <div class="ide-card">
+          <p><span class="sev">[[High||Haute]]</span> PY-005 · CWE-89</p>
+          <p><strong>[[SQL built with string formatting||SQL construit par formatage de chaîne]]</strong></p>
+          <p>[[The search term changes the query. Use a bound parameter.||Le terme recherché modifie la requête. Utilisez un paramètre lié.]]</p>
+          <p class="ide-fixes"><span>Fix PY-005 with the agent</span><span>Open PY-005 in Security Review</span></p>
+        </div>
+      </div>
+      <p class="ide-bar"><span>feat/search</span><span>secreview: 1 ✗</span></p>
+      <figcaption>[[Illustration, with fictitious data.||Illustration, avec des données fictives.]]</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[What it does for you||Ce qu'elle fait pour vous]]</h2>
+      <p>[[The same functions in both editors, from the first line to the push.||Les mêmes fonctions dans les deux éditeurs, de la première ligne au push.]]</p>
+    </div>
+    <div class="bento">
+      <article class="tile cobalt"><h3>[[Findings of your branch||Findings de votre branche]]</h3><p>[[Those of your code and of your dependencies, including the ones inherited from the base branch.||Ceux de votre code et de vos dépendances, y compris ceux hérités de la branche de base.]]</p></article>
+      <article class="tile plain"><h3>[[Scan on save||Scan à l'enregistrement]]</h3><p>[[Turn it on, and each saved file is scanned with the rules of your team. Nothing is stored.||Activez-le, et chaque fichier enregistré est scanné avec les règles de votre équipe. Rien n'est stocké.]]</p></article>
+      <article class="tile amber"><h3>[[Fix with the assistant||Corriger avec l'assistant]]</h3><p>[[One click hands the finding to your assistant. It explains the flaw and suggests a fix, which you accept or not.||Un clic confie le finding à votre assistant. Il explique la faille et propose une correction, que vous acceptez ou non.]]</p></article>
+      <article class="tile ink"><h3>[[Review before the push||Revue avant le push]]</h3><p>[[Ask for a review of your changes, of a file, of the dependencies or of all the code, from the menu.||Demandez une revue de vos changements, d'un fichier, des dépendances ou de tout le code, depuis le menu.]]</p></article>
+      <article class="tile plain"><h3>[[Hidden text revealed||Texte caché révélé]]</h3><p>[[Invisible characters and orders aimed at an AI are flagged as you type, without any network.||Les caractères invisibles et les ordres adressés à une IA sont signalés pendant la frappe, sans réseau.]]</p></article>
+      <article class="tile sky"><h3>[[Report in one click||Rapport en un clic]]</h3><p>[[The open findings of the branch in one document, to read or to save.||Les findings ouverts de la branche dans un seul document, à lire ou à enregistrer.]]</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap guide">
+    <div class="guide-intro">
+      <h2>[[Ready in three steps||Prête en trois étapes]]</h2>
+      <p class="note">[[The extension needs the Controller server, so the <a href="{{base}}/get-started/#team">team installation</a>.||L'extension a besoin du serveur Controller, donc de l'<a href="{{base}}/get-started/#team">installation d'équipe</a>.]]</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>[[Install it||Installez-la]]</h3>
+        <p>[[From the <a href="{{vscode}}">Visual Studio Marketplace</a> (VS Code 1.101 or later) or the <a href="{{intellij}}">JetBrains Marketplace</a> (IntelliJ 2025.3 or later, with the LSP4IJ plugin). Your computer also needs <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> or Python 3.14.||Depuis le <a href="{{vscode}}">Visual Studio Marketplace</a> (VS Code 1.101 ou plus) ou le <a href="{{intellij}}">JetBrains Marketplace</a> (IntelliJ 2025.3 ou plus, avec le plugin LSP4IJ). Il faut aussi <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> ou Python 3.14 sur le poste.]]</p>
+      </li>
+      <li>
+        <h3>[[Give the address of your server||Donnez l'adresse de votre serveur]]</h3>
+        <p>[[In the settings of the editor, search for <strong>Security Review</strong> and fill in <strong>Controller server URL</strong>.||Dans les réglages de l'éditeur, cherchez <strong>Security Review</strong> et remplissez <strong>Controller server URL</strong>.]]</p>
+      </li>
+      <li>
+        <h3>[[Sign in||Connectez-vous]]</h3>
+        <p>[[Run <strong>Security Review: Sign in</strong> in VS Code, or <strong>Tools &gt; Security Review &gt; Sign In</strong> in IntelliJ. Your browser opens. If your administrator has not turned this on, use a personal <code>ci</code> token.||Lancez <strong>Security Review: Sign in</strong> dans VS Code, ou <strong>Tools &gt; Security Review &gt; Sign In</strong> dans IntelliJ. Le navigateur s'ouvre. Si votre administrateur n'a pas activé cette connexion, utilisez un jeton <code>ci</code> personnel.]]</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="band privacy">
+  <div class="wrap split">
+    <div>
+      <h2>[[Discreet by design||Discrète par conception]]</h2>
+      <p class="lead">[[The extension sends your code to your server only.||L'extension n'envoie votre code qu'à votre serveur.]]</p>
+    </div>
+    <ul class="ticks">
+      <li>[[A file is sent only for a scan on save, and is not stored||Un fichier n'est envoyé que pour un scan à l'enregistrement, et n'est pas stocké]]</li>
+      <li>[[Reviews and fixes are done by your own assistant, under its own terms||Les revues et corrections sont faites par votre propre assistant, selon ses propres conditions]]</li>
+      <li>[[The token stays in the vault of the editor||Le jeton reste dans le coffre de l'éditeur]]</li>
+      <li>[[No decision in the editor: triage stays in the web interface||Aucune décision dans l'éditeur : le triage reste dans l'interface web]]</li>
+    </ul>
+  </div>
+</section>

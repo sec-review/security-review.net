@@ -15,7 +15,6 @@ description: [[Try Security Review on your computer with one file, or deploy it 
       <h2>[[On your computer||Sur votre poste]]</h2>
       <p>[[Your assistant starts the server itself. No account, no token, no container: reports stay in a local SQLite database.||Votre assistant lance lui-même le serveur. Ni compte, ni jeton, ni conteneur : les rapports restent dans une base SQLite locale.]]</p>
       <p class="note">[[This mode has no web interface, dependency check, OpenGrep analysis or full repository review. Those come with the team installation.||Ce mode n'a ni interface web, ni contrôle des dépendances, ni analyse OpenGrep, ni revue du dépôt complet. Ils viennent avec l'installation d'équipe.]]</p>
-      <p><a href="{{docs}}/getting-started/stdio/">[[Local mode in detail||Le mode local en détail]]</a></p>
     </div>
     <ol class="steps">
       <li>
@@ -50,7 +49,6 @@ description: [[Try Security Review on your computer with one file, or deploy it 
       <h2>[[For your team||Pour votre équipe]]</h2>
       <p>[[One shared installation: assistants talk to the MCP server, people and pipelines to the Controller server. Both share a PostgreSQL database.||Une installation partagée : les assistants parlent au serveur MCP, les personnes et les pipelines au serveur Controller. Les deux partagent une base PostgreSQL.]]</p>
       <p class="note">[[These plain HTTP addresses are for a trial. Turn on HTTPS before you open the server to a team.||Ces adresses en HTTP simple servent à un essai. Activez le HTTPS avant d'ouvrir le serveur à une équipe.]]</p>
-      <p><a href="{{docs}}/getting-started/deploy/">[[Full deployment guide, Kubernetes included||Guide de déploiement complet, Kubernetes compris]]</a></p>
     </div>
     <ol class="steps">
       <li>
@@ -80,8 +78,40 @@ docker compose exec controller security-review-controller user reset-password ad
       </li>
       <li>
         <h3>[[Make reviews automatic||Rendez les revues automatiques]]</h3>
-        <p>[[Tell the assistant when to review in <a href="{{docs}}/getting-started/agents-md/">AGENTS.md</a>, then block risky merges with the <a href="{{docs}}/review/gate/">gate</a> in your pipeline.||Dites à l'assistant quand relire dans <a href="{{docs}}/getting-started/agents-md/">AGENTS.md</a>, puis bloquez les fusions à risque avec la <a href="{{docs}}/review/gate/">gate</a> de votre pipeline.]]</p>
+        <p>[[Add these lines to the <code>AGENTS.md</code> file of the repository. The assistant reads it at the start of each session.||Ajoutez ces lignes au fichier <code>AGENTS.md</code> du dépôt. L'assistant le lit au début de chaque session.]]</p>
+        <pre data-copy="[[Copy||Copier]]" data-copied="[[Copied||Copié]]"><code>[[## Security
+- Before writing code, call `get_development_standards`.
+- Before saying a task is done, review the security of the
+  change with the `security-review` MCP server, and save
+  the report with `save_security_report`.
+- Never claim a review that was not done.||## Sécurité
+- Avant d'écrire du code, appelez `get_development_standards`.
+- Avant de déclarer une tâche terminée, relisez la sécurité
+  du changement avec le serveur MCP `security-review`, et
+  enregistrez le rapport avec `save_security_report`.
+- Ne prétendez jamais avoir fait une revue qui n'a pas eu lieu.]]</code></pre>
+      </li>
+      <li id="pipeline">
+        <h3>[[Block risky merges||Bloquez les fusions à risque]]</h3>
+        <p>[[Create a <code>ci</code> token on the <strong>Tokens</strong> page and store it as a secret of your pipeline, in <code>SECREVIEW_CI_TOKEN</code>. Put the address of the Controller server in <code>SECREVIEW_CONTROLLER_URL</code>: the pipeline must be able to reach it.||Créez un jeton <code>ci</code> sur la page <strong>Jetons</strong> et gardez-le comme secret de votre pipeline, dans <code>SECREVIEW_CI_TOKEN</code>. Placez l'adresse du serveur Controller dans <code>SECREVIEW_CONTROLLER_URL</code> : le pipeline doit pouvoir la joindre.]]</p>
+        <pre data-copy="[[Copy||Copier]]" data-copied="[[Copied||Copié]]"><code>uvx security-review-ci@{{version}} scan-codebase . --save &#124;&#124; [ $? -eq 1 ]
+uvx security-review-ci@{{version}} gate --new-only</code></pre>
+        <p>[[The scan records its findings, then the gate decides. Run the same lines on your main branch, so that the gate knows what was there before.||Le scan enregistre ses findings, puis la gate décide. Lancez les mêmes lignes sur votre branche principale, pour que la gate sache ce qui existait avant.]]</p>
+      </li>
+      <li>
+        <h3>[[Add the extension to your editor||Ajoutez l'extension à votre éditeur]]</h3>
+        <p>[[Developers see the findings of their branch in <a href="{{base}}/editors/">VS Code and IntelliJ</a>, as they type.||Les développeurs voient les findings de leur branche dans <a href="{{base}}/editors/">VS Code et IntelliJ</a>, au fil du code.]]</p>
       </li>
     </ol>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>[[Need a hand?||Besoin d'un coup de main ?]]</h2>
+      <p>[[Tell us about your project. To go to production with HTTPS, Kubernetes or single sign-on, the <a href="{{docs}}/getting-started/deploy/">deployment guide</a> gives every setting.||Parlez-nous de votre projet. Pour passer en production avec HTTPS, Kubernetes ou l'authentification unique, le <a href="{{docs}}/getting-started/deploy/">guide de déploiement</a> donne tous les réglages.]]</p>
+    </div>
+    <p><a class="pill solid" href="{{base}}/contact/">[[Contact us||Nous contacter]]</a></p>
   </div>
 </section>

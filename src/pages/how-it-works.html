@@ -1,0 +1,149 @@
+<!-- title: [[How a review works – Security Review||Fonctionnement d'une revue – Security Review]]
+description: [[From the scan to the decision: how Security Review guides the assistant, what your team decides, and what the merge gate blocks.||Du scan à la décision : comment Security Review guide l'assistant, ce que votre équipe décide et ce que la gate bloque.]] -->
+<section class="page-head">
+  <picture class="scene"><source srcset="/img/shield-1200.webp" media="(max-width: 1100px)"><img src="/img/shield-2200.webp" alt="" width="2200" height="1467"></picture>
+  <div class="wrap">
+    <h1>[[From the code to the decision||Du code à la décision]]</h1>
+    <p class="lead">[[The assistant does the reading. The method, the rules and the last word are yours.||L'assistant se charge de la lecture. La méthode, les règles et le dernier mot sont à vous.]]</p>
+    <p class="actions"><a class="pill" href="{{base}}/get-started/">[[Get started||Démarrer]]</a> <a class="ghost" href="#questions">[[Frequent questions||Questions fréquentes]]</a></p>
+  </div>
+</section>
+
+<section class="band" id="review">
+  <div class="wrap guide">
+    <div class="guide-intro">
+      <h2>[[One review, five steps||Une revue, cinq étapes]]</h2>
+      <p>[[A developer asks for it in the chat, or the assistant starts it before it says a task is done.||Un développeur la demande dans le chat, ou l'assistant la lance avant de déclarer une tâche terminée.]]</p>
+    </div>
+    <ol class="steps">
+      <li><h3>[[Understand the change||Comprendre le changement]]</h3><p>[[The assistant finds where data comes in, and the sensitive places it can reach: SQL, commands, HTML.||L'assistant repère par où entrent les données, et les endroits sensibles qu'elles peuvent atteindre : SQL, commandes, HTML.]]</p></li>
+      <li><h3>[[Scan||Scanner]]</h3><p>[[The engine always gives the same result for the same code and rules. Each alert is a lead: the assistant checks it in the code and removes the false alarms.||Le moteur donne toujours le même résultat pour le même code et les mêmes règles. Chaque alerte est une piste : l'assistant la vérifie dans le code et écarte les fausses alertes.]]</p></li>
+      <li><h3>[[Go through the checklists||Parcourir les checklists]]</h3><p>[[Permissions, business logic, data shared between customers: what a pattern cannot see is checked point by point.||Droits, logique métier, données partagées entre clients : ce qu'un motif ne voit pas est contrôlé point par point.]]</p></li>
+      <li><h3>[[Describe each flaw||Décrire chaque faille]]</h3><p>[[Severity, CWE, file, line and a fix. The assistant also looks for the same mistake in the rest of the repository.||Sévérité, CWE, fichier, ligne et correctif. L'assistant cherche aussi la même erreur dans le reste du dépôt.]]</p></li>
+      <li><h3>[[Record the report||Enregistrer le rapport]]</h3><p>[[The report says what was checked and which points were skipped, even when no flaw was found.||Le rapport dit ce qui a été contrôlé et quels points ont été sautés, même quand aucune faille n'a été trouvée.]]</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[What you give the assistant||Ce que vous donnez à l'assistant]]</h2>
+      <p>[[You edit all three in the web interface. Every assistant gets the new version at once, with no restart.||Vous modifiez les trois dans l'interface web. Tous les assistants reçoivent aussitôt la nouvelle version, sans redémarrage.]]</p>
+    </div>
+    <div class="bento">
+      <article class="tile amber"><h3>[[Standards||Normes]]</h3><p>[[How your organization writes code, by technology. Read before the first line, so there is less to fix afterwards.||Comment votre organisation écrit le code, par technologie. Lues avant la première ligne, pour avoir moins à corriger ensuite.]]</p></article>
+      <article class="tile cobalt"><h3>[[Rules||Règles]]</h3><p>[[More than 260 pattern rules, and 297 OpenGrep rules. 165 of these follow a value from the request to the dangerous call.||Plus de 260 règles par motifs, et 297 règles OpenGrep. 165 de ces dernières suivent une valeur depuis la requête jusqu'à l'appel dangereux.]]</p></article>
+      <article class="tile ink"><h3>Checklists</h3><p>[[More than 200 points by domain: languages, API, sign-in, personal data, AI, CI/CD. Add the requirements of your company.||Plus de 200 points par domaine : langages, API, connexion, données personnelles, IA, CI/CD. Ajoutez les exigences de votre entreprise.]]</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="decision">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[Your team decides||Votre équipe décide]]</h2>
+      <p>[[The assistant can propose that a finding is fixed. Only a signed-in person can say so, and the audit log keeps their name.||L'assistant peut proposer de déclarer un finding corrigé. Seule une personne connectée peut le décider, et le journal d'audit garde son nom.]]</p>
+    </div>
+    <dl class="tools">
+      <div><dt>[[Fixed||Corrigé]]</dt><dd>[[The code has changed. If the flaw comes back, the finding opens again.||Le code a changé. Si la faille revient, le finding s'ouvre de nouveau.]]</dd></div>
+      <div><dt>[[Accepted risk||Risque accepté]]</dt><dd>[[Known and tolerated, usually with a reason and an end date. After it, the finding counts as open again.||Connu et toléré, en général avec un motif et une date de fin. Passé cette date, le finding compte de nouveau comme ouvert.]]</dd></div>
+      <div><dt>[[False positive||Faux positif]]</dt><dd>[[The code is safe. The next reports remember it.||Le code est sûr. Les rapports suivants s'en souviennent.]]</dd></div>
+    </dl>
+    <p class="more"><a href="{{base}}/triage/">[[Triage in detail||Le triage en détail]]</a></p>
+    <article class="tile shot">
+      <div>
+        <h3>[[Every project at a glance||Chaque projet d'un coup d'œil]]</h3>
+        <p>[[Open findings, trend, last reviews and the state of the gate, on one page.||Findings ouverts, tendance, dernières revues et état de la gate, sur une seule page.]]</p>
+      </div>
+      <picture><source srcset="/img/project-{{lang}}-dark.webp" media="(prefers-color-scheme: dark)"><img src="/img/project-{{lang}}-light.webp" width="1600" height="1000" loading="lazy" alt="[[Page of a project in the web interface, with fictitious data||Page d'un projet dans l'interface web, avec des données fictives]]"></picture>
+    </article>
+  </div>
+</section>
+
+<section class="band tint" id="policies">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[Your security policies||Vos politiques de sécurité]]</h2>
+      <p>[[A payment service and a prototype do not carry the same risk. Write a policy once, and give it to all the projects it suits.||Un service de paiement et un prototype ne portent pas le même risque. Écrivez une politique une fois, et donnez-la à tous les projets concernés.]]</p>
+    </div>
+    <div class="table" tabindex="0" role="region" aria-label="[[Three examples of policies||Trois exemples de politiques]]">
+    <table class="policies">
+      <thead><tr><td></td><th scope="col">[[Exposed on the Internet||Exposé sur Internet]]</th><th scope="col">[[Internal tool||Outil interne]]</th><th scope="col">Prototype</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">[[Critical findings in the code||Findings critiques dans le code]]</th><td>[[None||Aucun]]</td><td>[[None||Aucun]]</td><td>[[None||Aucun]]</td></tr>
+        <tr><th scope="row">[[High findings in the code||Findings hauts dans le code]]</th><td>[[None||Aucun]]</td><td>[[3 at most, 30 days each||3 au plus, 30 jours chacun]]</td><td>[[No limit||Sans limite]]</td></tr>
+        <tr><th scope="row">[[Medium findings in the code||Findings moyens dans le code]]</th><td>[[10 at most, 90 days each||10 au plus, 90 jours chacun]]</td><td>[[No limit||Sans limite]]</td><td>[[No limit||Sans limite]]</td></tr>
+        <tr><th scope="row">[[High flaws in dependencies||Failles hautes des dépendances]]</th><td>[[Fixed within 30 days||Corrigées sous 30 jours]]</td><td>[[Fixed within 90 days||Corrigées sous 90 jours]]</td><td>[[No limit||Sans limite]]</td></tr>
+        <tr><th scope="row">[[Always refused||Toujours refusé]]</th><td>[[Secrets, SQL injection||Secrets, injection SQL]]</td><td>Secrets</td><td>Secrets</td></tr>
+        <tr><th scope="row">[[Review of the whole code||Revue de tout le code]]</th><td>[[Every 90 days||Tous les 90 jours]]</td><td>[[Every 180 days||Tous les 180 jours]]</td><td>[[On request||À la demande]]</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="caption">[[Examples to adapt: every value is yours to set in the web interface.||Exemples à adapter : chaque valeur se règle dans l'interface web.]]</p>
+    <dl class="tools">
+      <div><dt>[[One by default||Une par défaut]]</dt><dd>[[Mark a policy as the default: every project without its own follows it, new ones included.||Désignez une politique par défaut : tout projet qui n'a pas la sienne la suit, y compris les nouveaux.]]</dd></div>
+      <div><dt>[[An exception if needed||Une exception au besoin]]</dt><dd>[[Adapt the policy for one project, without changing the others.||Adaptez la politique pour un seul projet, sans toucher aux autres.]]</dd></div>
+      <div><dt>[[People in charge||Des personnes aux commandes]]</dt><dd>[[Only a signed-in person with the right permission changes a policy, and the audit log records it.||Seule une personne connectée, avec la permission requise, modifie une politique, et le journal d'audit le note.]]</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band privacy" id="gate">
+  <div class="wrap split">
+    <div>
+      <h2>[[The gate stops the merge||La gate arrête la fusion]]</h2>
+      <p class="lead">[[One command in your pipeline. It fails while the change brings a finding your policy refuses.||Une commande dans votre pipeline. Elle échoue tant que le changement apporte un finding que votre politique refuse.]]</p>
+      <p>[[Old findings need not block anyone: the gate can judge only what a pull request adds.||Les anciens findings ne bloquent pas forcément : la gate peut juger seulement ce qu'ajoute une pull request.]]</p>
+      <a href="{{base}}/get-started/#pipeline">[[Add it to a pipeline||L'ajouter à un pipeline]]</a>
+    </div>
+    <div>
+      <h3>[[The same verdict everywhere||Le même verdict partout]]</h3>
+      <ul class="ticks">
+        <li>[[In the pipeline, which blocks the merge||Dans le pipeline, qui bloque la fusion]]</li>
+        <li>[[For the assistant, which then fixes what blocks||Pour l'assistant, qui corrige alors ce qui bloque]]</li>
+        <li>[[In the status bar of <a href="{{base}}/editors/">the editor</a>||Dans la barre d'état de <a href="{{base}}/editors/">l'éditeur</a>]]</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="measure">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[What the scan finds, and misses||Ce que le scan trouve, et ce qu'il manque]]</h2>
+      <p>[[Measured on 12 November 2026 on the OWASP Benchmark, a public set of small programs, some flawed and some safe.||Mesuré le 12 novembre 2026 sur l'OWASP Benchmark, un jeu public de petits programmes, les uns vulnérables, les autres sûrs.]]</p>
+    </div>
+    <div class="table" tabindex="0" role="region" aria-label="[[Results of the scan||Résultats du scan]]">
+    <table>
+      <thead><tr><th scope="col">[[Language||Langage]]</th><th scope="col">[[Test cases||Cas de test]]</th><th scope="col">[[Flaws found||Failles trouvées]]</th><th scope="col">[[False alarms||Fausses alertes]]</th><th scope="col">[[Score of the scan||Score du scan]]</th><th scope="col">[[With AI review*||Avec revue par l'IA*]]</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Java</th><td>[[2,740||2 740]]</td><td>[[85%||85 %]]</td><td>[[19%||19 %]]</td><td>[[67%||67 %]]</td><td>[[85% (81 to 85)||85 % (81 à 85)]]</td></tr>
+        <tr><th scope="row">Python</th><td>[[1,230||1 230]]</td><td>[[77%||77 %]]</td><td>[[31%||31 %]]</td><td>[[45%||45 %]]</td><td>[[72% (65 to 74)||72 % (65 à 74)]]</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="notes">
+      <p>[[<strong>Strong:</strong> weak hashes, weak randomness and unsafe cookies in both languages, SQL injection in Java.||<strong>Points forts :</strong> hachages faibles, aléa faible et cookies non sécurisés dans les deux langages, injection SQL en Java.]]</p>
+      <p>[[<strong>Weak:</strong> command and code injection in Python, where safe cases are reported too. The review by the assistant has to sort them.||<strong>Points faibles :</strong> injection de commande et de code en Python, où des cas sûrs sont signalés aussi. La revue de l'assistant doit les trier.]]</p>
+      <p>[[<strong>Out of reach of the scan:</strong> business logic and missing permission checks. The checklists and your reviewers cover them.||<strong>Hors de portée du scan :</strong> la logique métier et les contrôles d'accès absents. Les checklists et vos relecteurs les couvrent.]]</p>
+    </div>
+    <p class="caption">[[*Estimate, with its 95% range: 394 alerts drawn at random and sorted blind by an AI agent. The result depends on the model you use, and a benchmark does not predict the results on your application.||*Estimation, avec sa fourchette à 95 % : 394 alertes tirées au hasard et triées à l'aveugle par un agent IA. Le résultat dépend du modèle utilisé, et un benchmark ne prédit pas les résultats sur votre application.]]</p>
+  </div>
+</section>
+
+<section class="band tint" id="questions">
+  <div class="wrap guide">
+    <div class="guide-intro">
+      <h2>[[Frequent questions||Questions fréquentes]]</h2>
+      <p>[[Yours is not here? <a href="{{base}}/contact/">Write to us</a>.||La vôtre n'y est pas ? <a href="{{base}}/contact/">Écrivez-nous</a>.]]</p>
+    </div>
+    <div class="faq">
+      <details><summary>[[Do I need an AI subscription?||Faut-il un abonnement à une IA ?]]</summary><p>[[You need an assistant that speaks MCP, such as GitHub Copilot, Claude Code or Codex. Security Review calls no AI model itself and adds no cost of its own. The review uses the quota of your assistant.||Il faut un assistant compatible MCP, comme GitHub Copilot, Claude Code ou Codex. Security Review n'appelle lui-même aucun modèle d'IA et n'ajoute aucun coût. La revue consomme le quota de votre assistant.]]</p></details>
+      <details><summary>[[Is it free?||Est-ce gratuit ?]]</summary><p>[[Yes. The code is open source, under the Apache 2.0 license, for companies too.||Oui. Le code est open source, sous licence Apache 2.0, y compris pour les entreprises.]]</p></details>
+      <details><summary>[[Does it replace my security scanner or a penetration test?||Remplace-t-il mon scanner de sécurité ou un test d'intrusion ?]]</summary><p>[[No. It adds a guided review at the moment the code is written. It does not test a running application, and it does not replace a review by a person.||Non. Il ajoute une revue guidée au moment où le code est écrit. Il ne teste pas une application en marche et ne remplace pas la relecture d'une personne.]]</p></details>
+      <details><summary>[[We already have hundreds of old findings. Will everything be blocked?||Nous avons déjà des centaines d'anciens findings. Tout sera-t-il bloqué ?]]</summary><p>[[No. The gate can judge only what a change brings. You then plan the older findings at your own pace.||Non. La gate peut juger seulement ce qu'apporte un changement. Vous planifiez ensuite les anciens findings à votre rythme.]]</p></details>
+      <details><summary>[[Can the assistant skip the review?||L'assistant peut-il sauter la revue ?]]</summary><p>[[An assistant can ignore an instruction. That is why the gate runs in your pipeline, out of its reach, and can require a recorded review.||Un assistant peut ignorer une consigne. C'est pourquoi la gate tourne dans votre pipeline, hors de sa portée, et peut exiger une revue enregistrée.]]</p></details>
+    </div>
+  </div>
+</section>

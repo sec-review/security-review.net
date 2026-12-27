@@ -2,7 +2,8 @@
 
 Templates are HTML files where a translated text is written once, both languages side by side:
 ``[[English text||Texte français]]``. ``{{name}}`` inserts a value of :func:`page_values`.
-The build fails on a leftover marker, a broken internal link or an external resource.
+The build fails on a leftover marker, a broken internal link, an external resource or an email
+address in clear.
 """
 
 import html
@@ -23,6 +24,9 @@ VALUE = re.compile(r"\{\{(\w+)\}\}")
 META = re.compile(r"\A<!--\s*title: (?P<title>.*?)\n\s*description: (?P<description>.*?)\s*-->\n", re.DOTALL)
 LINK = re.compile(r'(?:href|src|srcset)="([^"]*)"')
 RESOURCE = re.compile(r'<(?:script|img|source|iframe)[^>]*(?:src|srcset)="https?:|rel="stylesheet" href="https?:')
+
+
+EMAIL = re.compile(r"mailto:|[\w.+-]+@security-review\.net")
 
 
 class BuildError(Exception):
@@ -48,17 +52,18 @@ def fill(text: str, values: dict[str, str]) -> str:
     return text
 
 
-def integration_cards(catalog: dict, docs: str) -> tuple[str, str]:
+def integration_cards(catalog: dict) -> tuple[str, str]:
     """Return the filter buttons and the cards of the integrations page."""
     buttons, cards = [], []
     for category in catalog["categories"]:
         key, name = category["id"], category["name"]
         buttons.append(f'<button type="button" data-filter="{key}" aria-pressed="false">{name}</button>')
         for item in category["items"]:
+            link = f'<a href="{item["url"]}">{item["link"]}</a>' if "url" in item else ""
             cards.append(
-                f'<li data-category="{key}"><a href="{docs}/{item["docs"]}">'
-                f"<h2>{html.escape(item['name'])}</h2><p>{item['text']}</p>"
-                f'<span class="tag tag-{key}">{name}</span></a></li>'
+                f'<li data-category="{key}">'
+                f"<h2>{html.escape(item['name'])}</h2><p>{item['text']}</p>{link}"
+                f'<span class="tag tag-{key}">{name}</span></li>'
             )
     return "\n".join(buttons), "\n".join(cards)
 
@@ -68,17 +73,15 @@ def page_values(site: dict, lang: str, path: str) -> dict[str, str]:
     base = LANGUAGES[lang]
     docs = DOCS_URL + base
     catalog = json.loads((SOURCE / "integrations.json").read_text(encoding="utf-8"))
-    buttons, cards = integration_cards(catalog, docs)
-    news = "\n".join(
-        f'<li><a href="{{{{repo}}}}/releases/tag/v{item["version"]}"><strong>{item["version"]}</strong>'
-        f"<span>{item['text']}</span></a></li>"
-        for item in site["news"]
-    )
+    buttons, cards = integration_cards(catalog)
+    news = "\n".join(f"<li><strong>{item['version']}</strong><span>{item['text']}</span></li>" for item in site["news"])
     return {
         "lang": lang,
         "base": base,
         "docs": docs,
         "repo": site["repository"],
+        "vscode": site["vscode"],
+        "intellij": site["intellij"],
         "version": site["version"],
         "url": f"{SITE_URL}{base}{path}",
         "url_en": f"{SITE_URL}{path}",
@@ -107,8 +110,12 @@ def check(output: Path) -> None:
                 file = output / target.lstrip("/")
                 if not (file / "index.html" if target.endswith("/") else file).is_file():
                     problems.append(f"{name}: broken link {link}")
+                elif anchor and f'id="{anchor}"' not in (file / "index.html").read_text(encoding="utf-8"):
+                    problems.append(f"{name}: unknown anchor {link}")
             elif not target and anchor not in ids:
                 problems.append(f"{name}: unknown anchor {link}")
+        if EMAIL.search(text):
+            problems.append(f"{name}: email address readable by spam robots")
     if problems:
         raise BuildError("\n".join(problems))
 

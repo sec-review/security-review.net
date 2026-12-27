@@ -16,8 +16,18 @@ Dans VS Code : **Exécuter et déboguer** → **Website: preview (port 8100)**.
 | Un texte ou une page | `src/pages/*.html` : `[[English||Français]]`, les deux langues côte à côte |
 | L'en-tête, le menu, le pied de page | `src/layout.html` |
 | La version affichée et les nouveautés | `src/site.json`, à chaque version publiée |
-| Une intégration | `src/integrations.json` |
+| Une intégration | `src/integrations.json` (`url` et `link` : lien d'installation facultatif) |
+| Les liens vers les extensions VS Code et IntelliJ | `src/site.json` |
 | Le style, les couleurs | `src/static/style.css` (identité Cobalt) |
+
+Le site répond lui-même aux questions du visiteur : ne renvoyez vers la documentation que depuis le
+pied de page et le guide de déploiement.
+
+Le rapport PDF d'exemple (`src/static/files/`) et ses pages (`img/report-*.webp`) sont créés par le
+code de l'application, avec des données fictives : refaites-les quand le rapport change.
+
+L'adresse de contact n'est écrite en clair nulle part, dépôt compris : `src/static/script.js` la
+décode au clic sur la page Contact. Le build échoue si une page contient une adresse ou un `mailto:`.
 
 Les chiffres (règles, checklists, OWASP Benchmark) viennent de la documentation et de
 `default_rules.toml` du dépôt principal : mettez-les à jour ensemble.

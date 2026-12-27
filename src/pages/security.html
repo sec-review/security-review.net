@@ -1,0 +1,79 @@
+<!-- title: [[Security and privacy – Security Review||Sécurité et confidentialité – Security Review]]
+description: [[Where your code and findings go, how access is protected, and the limits of Security Review.||Où vont votre code et vos findings, comment l'accès est protégé, et les limites de Security Review.]] -->
+<section class="page-head">
+  <picture class="scene"><source srcset="/img/shield-1200.webp" media="(max-width: 1100px)"><img src="/img/shield-2200.webp" alt="" width="2200" height="1467"></picture>
+  <div class="wrap">
+    <h1>[[Your code, your servers||Votre code, vos serveurs]]</h1>
+    <p class="lead">[[A security tool must earn your trust. Here is what it does with your data, and what it cannot do.||Un outil de sécurité doit mériter votre confiance. Voici ce qu'il fait de vos données, et ce qu'il ne sait pas faire.]]</p>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[Where your data goes||Où vont vos données]]</h2>
+      <p>[[You install Security Review on your computer or your servers. The project runs no hosted service and receives nothing from your installation.||Vous installez Security Review sur votre poste ou vos serveurs. Le projet n'exploite aucun service hébergé et ne reçoit rien de votre installation.]]</p>
+    </div>
+    <dl class="tools">
+      <div><dt>[[Findings and reports||Findings et rapports]]</dt><dd>[[In your own database. Secrets are masked before anything is stored.||Dans votre propre base. Les secrets sont masqués avant tout enregistrement.]]</dd></div>
+      <div><dt>[[Code read by the assistant||Code lu par l'assistant]]</dt><dd>[[Goes to the AI provider you chose, as it does today.||Part chez le fournisseur d'IA que vous avez choisi, comme aujourd'hui.]]</dd></div>
+      <div><dt>[[Code scanned in a pipeline||Code scanné en pipeline]]</dt><dd>[[Goes to your Controller server, and to no AI.||Part vers votre serveur Controller, et vers aucune IA.]]</dd></div>
+      <div><dt>[[Outgoing connections||Connexions sortantes]]</dt><dd>[[None by default. An administrator turns on the ones you need, such as single sign-on, the vulnerability database or your tracker.||Aucune par défaut. Un administrateur active celles qu'il vous faut, comme l'authentification unique, la base de vulnérabilités ou votre outil de suivi.]]</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band privacy">
+  <div class="wrap split">
+    <div>
+      <h2>[[Built so that the AI cannot cheat||Conçu pour que l'IA ne puisse pas tricher]]</h2>
+      <p class="lead">[[An assistant can be wrong, or misled by the code it reads. The server therefore limits what it can do.||Un assistant peut se tromper, ou être trompé par le code qu'il lit. Le serveur limite donc ce qu'il peut faire.]]</p>
+    </div>
+    <ul class="ticks">
+      <li>[[It never closes a finding on its own||Il ne ferme jamais un finding de lui-même]]</li>
+      <li>[[It never installs a scan rule||Il n'installe jamais une règle de scan]]</li>
+      <li>[[It cannot make the server open a file||Il ne peut pas faire ouvrir un fichier au serveur]]</li>
+      <li>[[It has no access to the web interface||Il n'a pas accès à l'interface web]]</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[Access under control||Des accès maîtrisés]]</h2>
+      <p>[[The server used by assistants and the one used by people are two separate programs.||Le serveur des assistants et celui des personnes sont deux programmes séparés.]]</p>
+    </div>
+    <dl class="tools">
+      <div><dt>[[People||Personnes]]</dt><dd>[[Local accounts or single sign-on with OpenID Connect, with rights per project.||Comptes locaux ou authentification unique OpenID Connect, avec des droits par projet.]]</dd></div>
+      <div><dt>[[Assistants and pipelines||Assistants et pipelines]]</dt><dd>[[Tokens that expire, limited to their use and revoked at once. Only their hash is stored.||Des jetons qui expirent, limités à leur usage et révoqués aussitôt. Seule leur empreinte est stockée.]]</dd></div>
+      <div><dt>[[Traceability||Traçabilité]]</dt><dd>[[Decisions, tokens and rights are written to an audit log, which you can forward to your SIEM.||Décisions, jetons et droits sont inscrits dans un journal d'audit, que vous pouvez transmettre à votre SIEM.]]</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band tint">
+  <div class="wrap split">
+    <div>
+      <h2>[[The limits, plainly||Les limites, sans détour]]</h2>
+      <p>[[No tool finds everything. “Nothing found” does not mean “safe”.||Aucun outil ne trouve tout. « Rien trouvé » ne veut pas dire « sûr ».]]</p>
+      <a href="{{base}}/how-it-works/#measure">[[See the measured results||Voir les résultats mesurés]]</a>
+    </div>
+    <ul class="plain-list">
+      <li>[[The scan gives false alarms. The assistant and your team sort them.||Le scan donne de fausses alertes. L'assistant et votre équipe les trient.]]</li>
+      <li>[[The scan does not follow a value that is stored, then read back later.||Le scan ne suit pas une valeur enregistrée, puis relue plus tard.]]</li>
+      <li>[[There are no rules for C and C++.||Il n'y a pas de règles pour C et C++.]]</li>
+      <li>[[The assistant declares what it checked. The server spots the skipped points, but cannot prove that the code was read.||L'assistant déclare ce qu'il a contrôlé. Le serveur repère les points sautés, mais ne peut pas prouver que le code a été lu.]]</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap split">
+    <div>
+      <h2>[[Found a vulnerability in Security Review?||Une vulnérabilité dans Security Review ?]]</h2>
+      <p>[[Please report it in private, never in a public issue. You get an acknowledgement within 7 days, and credit in the advisory if you wish.||Signalez-la en privé, jamais dans un ticket public. Vous recevez un accusé de réception sous 7 jours, et l'avis de sécurité vous cite si vous le souhaitez.]]</p>
+    </div>
+    <p><a class="pill solid" href="{{repo}}/security/advisories/new">[[Report it in private on GitHub||La signaler en privé sur GitHub]]</a></p>
+  </div>
+</section>

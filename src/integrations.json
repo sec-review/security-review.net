@@ -6,27 +6,22 @@
       "items": [
         {
           "name": "GitHub Copilot",
-          "docs": "getting-started/host/",
           "text": "[[In VS Code and in JetBrains IDEs, through MCP.||Dans VS Code et les IDE JetBrains, par MCP.]]"
         },
         {
           "name": "Claude Code",
-          "docs": "getting-started/host/",
           "text": "[[Declared in the .mcp.json of your repository.||Déclaré dans le .mcp.json de votre dépôt.]]"
         },
         {
           "name": "Codex",
-          "docs": "getting-started/agents-md/",
           "text": "[[Follows the same AGENTS.md instructions and MCP tools.||Suit les mêmes consignes AGENTS.md et les mêmes outils MCP.]]"
         },
         {
           "name": "Kiro",
-          "docs": "advanced/agent-skill/",
           "text": "[[The review exported as an Agent Skill, without MCP.||La revue exportée en Agent Skill, sans MCP.]]"
         },
         {
           "name": "AWS Transform",
-          "docs": "advanced/agent-skill/",
           "text": "[[The review exported as an Agent Skill, without MCP.||La revue exportée en Agent Skill, sans MCP.]]"
         }
       ]
@@ -37,13 +32,15 @@
       "items": [
         {
           "name": "VS Code",
-          "docs": "getting-started/ide/",
-          "text": "[[Findings underlined in the file, scan on save, gate in the status bar.||Findings soulignés dans le fichier, scan à l'enregistrement, gate dans la barre d'état.]]"
+          "text": "[[Findings underlined in the file, scan on save, gate in the status bar.||Findings soulignés dans le fichier, scan à l'enregistrement, gate dans la barre d'état.]]",
+          "url": "{{vscode}}",
+          "link": "[[Install from the Marketplace||Installer depuis le Marketplace]]"
         },
         {
           "name": "IntelliJ",
-          "docs": "getting-started/ide/",
-          "text": "[[The same language server, in a JetBrains plugin.||Le même serveur de langage, dans un plugin JetBrains.]]"
+          "text": "[[The same functions, in a plugin for the JetBrains IDE.||Les mêmes fonctions, dans un plugin pour l'IDE de JetBrains.]]",
+          "url": "{{intellij}}",
+          "link": "[[Install from JetBrains||Installer depuis JetBrains]]"
         }
       ]
     },
@@ -53,52 +50,42 @@
       "items": [
         {
           "name": "Python",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a checklist, FastAPI included.||Règles par motifs, règles OpenGrep de flux de données et checklist, FastAPI compris.]]"
         },
         {
           "name": "Java",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a checklist, Spring included.||Règles par motifs, règles OpenGrep de flux de données et checklist, Spring compris.]]"
         },
         {
           "name": "JavaScript / TypeScript",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Rules for Node.js back ends and browser code, and a checklist.||Règles pour les back-ends Node.js et le code du navigateur, et une checklist.]]"
         },
         {
           "name": "Angular",
-          "docs": "review/rules/",
           "text": "[[Rules and a checklist dedicated to the framework.||Règles et checklist propres au framework.]]"
         },
         {
           "name": "Go",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a review checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist de revue.]]"
         },
         {
           "name": "C#",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a review checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist de revue.]]"
         },
         {
           "name": "Rust",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a review checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist de revue.]]"
         },
         {
           "name": "PHP",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a review checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist de revue.]]"
         },
         {
           "name": "Ruby",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a review checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist de revue.]]"
         },
         {
           "name": "Kotlin",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a review checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist de revue.]]"
         }
       ]
@@ -109,17 +96,14 @@
       "items": [
         {
           "name": "Docker",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Reviews Dockerfiles; Security Review itself ships as an image.||Relit les Dockerfiles ; Security Review est aussi livré en image.]]"
         },
         {
           "name": "Kubernetes",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Rules for manifests, and example manifests to deploy the server.||Règles pour les manifestes, et exemples pour déployer le serveur.]]"
         },
         {
           "name": "Terraform",
-          "docs": "review/analysis/opengrep/",
           "text": "[[Rules and a checklist for infrastructure as code.||Règles et checklist pour l'infrastructure as code.]]"
         }
       ]
@@ -130,37 +114,30 @@
       "items": [
         {
           "name": "GitHub Actions",
-          "docs": "advanced/architecture/ci/",
           "text": "[[A ready-to-copy pipeline: scan, dependencies and gate.||Un pipeline prêt à copier : scan, dépendances et gate.]]"
         },
         {
           "name": "GitLab CI",
-          "docs": "advanced/architecture/ci/",
           "text": "[[A ready-to-copy pipeline: scan, dependencies and gate.||Un pipeline prêt à copier : scan, dépendances et gate.]]"
         },
         {
           "name": "Jenkins",
-          "docs": "advanced/architecture/ci/",
           "text": "[[A ready-to-copy pipeline: scan, dependencies and gate.||Un pipeline prêt à copier : scan, dépendances et gate.]]"
         },
         {
           "name": "Azure Pipelines",
-          "docs": "advanced/architecture/ci/",
           "text": "[[A ready-to-copy pipeline: scan, dependencies and gate.||Un pipeline prêt à copier : scan, dépendances et gate.]]"
         },
         {
           "name": "Bitbucket Pipelines",
-          "docs": "advanced/architecture/ci/",
           "text": "[[A ready-to-copy pipeline: scan, dependencies and gate.||Un pipeline prêt à copier : scan, dépendances et gate.]]"
         },
         {
           "name": "CircleCI",
-          "docs": "advanced/architecture/ci/",
           "text": "[[A ready-to-copy pipeline: scan, dependencies and gate.||Un pipeline prêt à copier : scan, dépendances et gate.]]"
         },
         {
           "name": "SARIF",
-          "docs": "advanced/reports/sarif/",
           "text": "[[Findings exported for GitHub code scanning or Jenkins.||Findings exportés pour GitHub code scanning ou Jenkins.]]"
         }
       ]
@@ -171,27 +148,22 @@
       "items": [
         {
           "name": "Jira",
-          "docs": "usage/connectors/jira/",
           "text": "[[Each finding sent as a ticket, by hand or from a severity.||Chaque finding envoyé en ticket, à la main ou dès une sévérité.]]"
         },
         {
           "name": "ServiceNow",
-          "docs": "usage/connectors/servicenow/",
           "text": "[[Findings sent as incidents, or records of another table.||Findings envoyés en incidents, ou dans une autre table.]]"
         },
         {
           "name": "GitHub Issues",
-          "docs": "usage/connectors/github/",
           "text": "[[On github.com or Enterprise Server.||Sur github.com ou Enterprise Server.]]"
         },
         {
           "name": "GitLab Issues",
-          "docs": "usage/connectors/gitlab/",
           "text": "[[Confidential issues, on gitlab.com or self-managed.||Tickets confidentiels, sur gitlab.com ou en autogéré.]]"
         },
         {
           "name": "[[Your own tool||Votre propre outil]]",
-          "docs": "usage/connectors/third-party/",
           "text": "[[A connector is a Python plugin with a versioned contract.||Un connecteur est un plugin Python au contrat versionné.]]"
         }
       ]
@@ -202,27 +174,22 @@
       "items": [
         {
           "name": "OpenID Connect",
-          "docs": "usage/sso/",
           "text": "[[Single sign-on with your identity provider.||Authentification unique avec votre fournisseur d'identité.]]"
         },
         {
           "name": "OSV",
-          "docs": "review/analysis/dependencies/",
           "text": "[[Known vulnerabilities of your dependencies, checked offline.||Vulnérabilités connues de vos dépendances, vérifiées hors ligne.]]"
         },
         {
           "name": "PostgreSQL",
-          "docs": "advanced/database/",
           "text": "[[Shared by both servers. SQLite is enough on one computer.||Partagée par les deux serveurs. SQLite suffit sur un seul poste.]]"
         },
         {
           "name": "Prometheus",
-          "docs": "reference/metrics/",
           "text": "[[Metrics of the Controller server.||Métriques du serveur Controller.]]"
         },
         {
           "name": "Syslog",
-          "docs": "usage/audit-metrics/",
           "text": "[[The audit log forwarded to your SIEM.||Le journal d'audit transmis à votre SIEM.]]"
         }
       ]
