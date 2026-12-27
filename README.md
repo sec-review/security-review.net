@@ -4,10 +4,12 @@ Site vitrine de [Security Review](https://github.com/sec-review/security-review)
 et en français (`/fr/`). Pages statiques, sans dépendance, sans cookie ni ressource externe.
 
 ```bash
-python3 build.py                                  # construit dist/
-python3 -m http.server -b 127.0.0.1 -d dist 8000  # aperçu sur http://127.0.0.1:8000/fr/
-python3 -m unittest discover -s tests -t .        # tests
+python3 serve.py                            # aperçu sur http://127.0.0.1:8100/fr/, reconstruit à chaque changement
+python3 build.py                            # construit dist/
+python3 -m unittest discover -s tests -t .  # tests
 ```
+
+Dans VS Code : **Exécuter et déboguer** → **Website: preview (port 8100)**.
 
 | Pour changer | Modifiez |
 |---|---|
@@ -27,4 +29,5 @@ Les chiffres (règles, checklists, OWASP Benchmark) viennent de la documentation
 `security-review.net`, et les enregistrements DNS du domaine vers GitHub Pages.
 
 La structure s'inspire de home-assistant.io ; aucun contenu n'en est repris (licence CC BY-NC-SA).
-Polices sous licence SIL OFL (`src/static/fonts/`).
+Polices sous licence SIL OFL (`src/static/fonts/`). L'image du bouclier est
+un rendu 3D fait pour ce site : `python3 art/scene.py` puis `art/post.py` (voir en tête de fichier).
