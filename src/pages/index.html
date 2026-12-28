@@ -197,18 +197,18 @@ RESULT: BLOCKED</code></pre>
   <div class="wrap split">
     <div>
       <h2>[[Measured, limits included||Mesuré, limites comprises]]</h2>
-      <p>[[The scan is measured on the OWASP Benchmark. The score is the share of real flaws found, minus the share of false alarms: a tool that reports everything, or nothing, gets 0%.||Le scan est mesuré sur l'OWASP Benchmark. Le score est la part de vraies failles trouvées, moins la part de fausses alertes : un outil qui signale tout, ou rien, obtient 0 %.]]</p>
+      <p>[[The scan is measured on the OWASP Benchmark, a public set of small programs, some flawed and some safe. It casts a wide net, and the assistant sorts: on a sample, it removed 212 false alarms out of 226 and kept 167 real flaws out of 168.*||Le scan est mesuré sur l'OWASP Benchmark, un jeu public de petits programmes, les uns vulnérables, les autres sûrs. Il cherche large, et l'assistant trie : sur un échantillon, il a écarté 212 fausses alertes sur 226 et gardé 167 vraies failles sur 168.*]]</p>
       <p>[[A scan does not see business logic or a missing permission check. That is the work of the assistant, guided by the checklists, and of your reviewers.||Un scan ne voit ni la logique métier ni un contrôle d'accès absent. C'est le travail de l'assistant, guidé par les checklists, et de vos relecteurs.]]</p>
       <a href="{{base}}/how-it-works/#measure">[[Results in detail||Résultats en détail]]</a>
     </div>
     <div class="bars">
       <h3>Java</h3>
-      <p><span>[[Scan alone||Scan seul]]</span><svg aria-hidden="true"><rect width="64%" height="100%" rx="6"/></svg><b>[[64%||64 %]]</b></p>
-      <p><span>[[With AI review*||Avec revue par l'IA*]]</span><svg aria-hidden="true"><rect width="85%" height="100%" rx="6"/></svg><b>[[85%||85 %]]</b></p>
+      <p><span>[[Flaws found||Failles trouvées]]</span><svg aria-hidden="true"><rect width="91%" height="100%" rx="6"/></svg><b>[[91%||91 %]]</b></p>
+      <p><span>[[False alarms||Fausses alertes]]</span><svg aria-hidden="true"><rect width="27%" height="100%" rx="6"/></svg><b>[[27%||27 %]]</b></p>
       <h3>Python</h3>
-      <p><span>[[Scan alone||Scan seul]]</span><svg aria-hidden="true"><rect width="43%" height="100%" rx="6"/></svg><b>[[43%||43 %]]</b></p>
-      <p><span>[[With AI review*||Avec revue par l'IA*]]</span><svg aria-hidden="true"><rect width="72%" height="100%" rx="6"/></svg><b>[[72%||72 %]]</b></p>
-      <p class="caption">[[Scan measured on 28 December 2026 with both engines. *Estimate of November 2026, from 394 alerts of the previous version of the scan sorted by an AI agent; not measured again since.||Scan mesuré le 28 décembre 2026 avec les deux moteurs. *Estimation de novembre 2026, sur 394 alertes de la version précédente du scan triées par un agent IA ; non refaite depuis.]]</p>
+      <p><span>[[Flaws found||Failles trouvées]]</span><svg aria-hidden="true"><rect width="80%" height="100%" rx="6"/></svg><b>[[80%||80 %]]</b></p>
+      <p><span>[[False alarms||Fausses alertes]]</span><svg aria-hidden="true"><rect width="38%" height="100%" rx="6"/></svg><b>[[38%||38 %]]</b></p>
+      <p class="caption">[[Averages of the categories of flaws, measured on 28 December 2026 with both engines. A benchmark does not predict the results on your application. *Sample of November 2026, on the previous version of the scan.||Moyennes des catégories de failles, mesurées le 28 décembre 2026 avec les deux moteurs. Un benchmark ne prédit pas les résultats sur votre application. *Échantillon de novembre 2026, sur la version précédente du scan.]]</p>
     </div>
   </div>
 </section>
