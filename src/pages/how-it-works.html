@@ -112,14 +112,14 @@ description: [[From the scan to the decision: how Security Review guides the ass
   <div class="wrap">
     <div class="intro">
       <h2>[[What the scan finds, and misses||Ce que le scan trouve, et ce qu'il manque]]</h2>
-      <p>[[Measured on 12 November 2026 on the OWASP Benchmark, a public set of small programs, some flawed and some safe.||Mesuré le 12 novembre 2026 sur l'OWASP Benchmark, un jeu public de petits programmes, les uns vulnérables, les autres sûrs.]]</p>
+      <p>[[Measured on 28 December 2026 on the OWASP Benchmark, a public set of small programs, some flawed and some safe. The score is the share of flaws found, minus the share of false alarms: a tool that reports everything, or nothing, gets 0%.||Mesuré le 28 décembre 2026 sur l'OWASP Benchmark, un jeu public de petits programmes, les uns vulnérables, les autres sûrs. Le score est la part de failles trouvées, moins la part de fausses alertes : un outil qui signale tout, ou rien, obtient 0 %.]]</p>
     </div>
     <div class="table" tabindex="0" role="region" aria-label="[[Results of the scan||Résultats du scan]]">
     <table>
       <thead><tr><th scope="col">[[Language||Langage]]</th><th scope="col">[[Test cases||Cas de test]]</th><th scope="col">[[Flaws found||Failles trouvées]]</th><th scope="col">[[False alarms||Fausses alertes]]</th><th scope="col">[[Score of the scan||Score du scan]]</th><th scope="col">[[With AI review*||Avec revue par l'IA*]]</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Java</th><td>[[2,740||2 740]]</td><td>[[85%||85 %]]</td><td>[[19%||19 %]]</td><td>[[67%||67 %]]</td><td>[[85% (81 to 85)||85 % (81 à 85)]]</td></tr>
-        <tr><th scope="row">Python</th><td>[[1,230||1 230]]</td><td>[[77%||77 %]]</td><td>[[31%||31 %]]</td><td>[[45%||45 %]]</td><td>[[72% (65 to 74)||72 % (65 à 74)]]</td></tr>
+        <tr><th scope="row">Java</th><td>[[2,740||2 740]]</td><td>[[91%||91 %]]</td><td>[[27%||27 %]]</td><td>[[64%||64 %]]</td><td>[[91% (86 to 91)||91 % (86 à 91)]]</td></tr>
+        <tr><th scope="row">Python</th><td>[[1,230||1 230]]</td><td>[[80%||80 %]]</td><td>[[38%||38 %]]</td><td>[[43%||43 %]]</td><td>[[80% (75 to 80)||80 % (75 à 80)]]</td></tr>
       </tbody>
     </table>
     </div>
@@ -128,7 +128,7 @@ description: [[From the scan to the decision: how Security Review guides the ass
       <p>[[<strong>Weak:</strong> command and code injection in Python, where safe cases are reported too. The review by the assistant has to sort them.||<strong>Points faibles :</strong> injection de commande et de code en Python, où des cas sûrs sont signalés aussi. La revue de l'assistant doit les trier.]]</p>
       <p>[[<strong>Out of reach of the scan:</strong> business logic and missing permission checks. The checklists and your reviewers cover them.||<strong>Hors de portée du scan :</strong> la logique métier et les contrôles d'accès absents. Les checklists et vos relecteurs les couvrent.]]</p>
     </div>
-    <p class="caption">[[*Estimate, with its 95% range: 394 alerts drawn at random and sorted blind by an AI agent. The result depends on the model you use, and a benchmark does not predict the results on your application.||*Estimation, avec sa fourchette à 95 % : 394 alertes tirées au hasard et triées à l'aveugle par un agent IA. Le résultat dépend du modèle utilisé, et un benchmark ne prédit pas les résultats sur votre application.]]</p>
+    <p class="caption">[[*Estimate of 28 December 2026, with its 95% range: 400 alerts drawn at random and sorted blind by AI agents, without an error. Read it as the best case: these programs are short, and the agents were asked to follow each value through conditions and lists. The result depends on the model you use, and a benchmark does not predict the results on your application.||*Estimation du 28 décembre 2026, avec sa fourchette à 95 % : 400 alertes tirées au hasard et triées à l'aveugle par des agents IA, sans erreur. À lire comme le meilleur cas : ces programmes sont courts, et les agents devaient suivre chaque valeur à travers les conditions et les listes. Le résultat dépend du modèle utilisé, et un benchmark ne prédit pas les résultats sur votre application.]]</p>
   </div>
 </section>
 

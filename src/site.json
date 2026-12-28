@@ -1,16 +1,16 @@
 {
-  "version": "15.10.1",
+  "version": "15.11.0",
   "repository": "https://github.com/sec-review/security-review",
   "vscode": "https://marketplace.visualstudio.com/items?itemName=cyr-ius.security-review",
   "intellij": "https://plugins.jetbrains.com/plugin/37497-security-review",
   "news": [
     {
-      "version": "15.10.0",
-      "text": "[[The PDF report for auditors now includes the identity card of the project.||Le rapport PDF pour les auditeurs contient désormais la carte d'identité du projet.]]"
+      "version": "15.11.0",
+      "text": "[[Codebase scans wait for their turn, one project after the other, and a scan of unchanged files reuses the last result.||Les scans de code attendent leur tour, un projet après l'autre, et un scan de fichiers inchangés reprend le dernier résultat.]]"
     },
     {
-      "version": "15.9.0",
-      "text": "[[Projects get an identity card, with WAF recommendations based on their open findings.||Les projets ont une carte d'identité, avec des recommandations WAF tirées de leurs findings ouverts.]]"
+      "version": "15.10.0",
+      "text": "[[The PDF report for auditors now includes the identity card of the project.||Le rapport PDF pour les auditeurs contient désormais la carte d'identité du projet.]]"
     }
   ]
 }
