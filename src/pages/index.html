@@ -75,10 +75,10 @@ description: [[Open source MCP server that turns GitHub Copilot, Claude or Codex
       </li>
     </ol>
     <dl class="figures proof">
-      <div><dt>[[false alarms removed by the AI*||fausses alertes écartées par l'IA*]]</dt><dd>[[212 of 226||212 sur 226]]</dd></div>
-      <div><dt>[[real flaws kept*||vraies failles gardées*]]</dt><dd>[[167 of 168||167 sur 168]]</dd></div>
+      <div><dt>[[false alarms removed by the AI*||fausses alertes écartées par l'IA*]]</dt><dd>[[230 of 230||230 sur 230]]</dd></div>
+      <div><dt>[[real flaws kept*||vraies failles gardées*]]</dt><dd>[[170 of 170||170 sur 170]]</dd></div>
     </dl>
-    <p class="caption">[[*394 alerts of the OWASP Benchmark, in Java and Python, drawn at random and sorted blind by an AI agent. The result depends on the model. The data-flow analysis comes with the team installation.||*394 alertes de l'OWASP Benchmark, en Java et en Python, tirées au hasard et triées à l'aveugle par un agent IA. Le résultat dépend du modèle. L'analyse des flux de données vient avec l'installation d'équipe.]] <a href="{{base}}/how-it-works/#measure">[[Results in detail||Résultats en détail]]</a></p>
+    <p class="caption">[[*400 alerts of the OWASP Benchmark, in Java and Python, drawn at random and sorted blind by AI agents. These programs are short and simple: expect errors on real code. The result depends on the model. The data-flow analysis comes with the team installation.||*400 alertes de l'OWASP Benchmark, en Java et en Python, tirées au hasard et triées à l'aveugle par des agents IA. Ces programmes sont courts et simples : attendez-vous à des erreurs sur du vrai code. Le résultat dépend du modèle. L'analyse des flux de données vient avec l'installation d'équipe.]] <a href="{{base}}/how-it-works/#measure">[[Results in detail||Résultats en détail]]</a></p>
   </div>
 </section>
 
@@ -197,7 +197,7 @@ RESULT: BLOCKED</code></pre>
   <div class="wrap split">
     <div>
       <h2>[[Measured, limits included||Mesuré, limites comprises]]</h2>
-      <p>[[The scan is measured on the OWASP Benchmark, a public set of small programs, some flawed and some safe. It casts a wide net, and the assistant sorts: on a sample, it removed 212 false alarms out of 226 and kept 167 real flaws out of 168.*||Le scan est mesuré sur l'OWASP Benchmark, un jeu public de petits programmes, les uns vulnérables, les autres sûrs. Il cherche large, et l'assistant trie : sur un échantillon, il a écarté 212 fausses alertes sur 226 et gardé 167 vraies failles sur 168.*]]</p>
+      <p>[[The scan is measured on the OWASP Benchmark, a public set of small programs, some flawed and some safe. It casts a wide net, and the assistant sorts: on a sample, it removed the 230 false alarms and kept the 170 real flaws.*||Le scan est mesuré sur l'OWASP Benchmark, un jeu public de petits programmes, les uns vulnérables, les autres sûrs. Il cherche large, et l'assistant trie : sur un échantillon, il a écarté les 230 fausses alertes et gardé les 170 vraies failles.*]]</p>
       <p>[[A scan does not see business logic or a missing permission check. That is the work of the assistant, guided by the checklists, and of your reviewers.||Un scan ne voit ni la logique métier ni un contrôle d'accès absent. C'est le travail de l'assistant, guidé par les checklists, et de vos relecteurs.]]</p>
       <a href="{{base}}/how-it-works/#measure">[[Results in detail||Résultats en détail]]</a>
     </div>
@@ -208,7 +208,7 @@ RESULT: BLOCKED</code></pre>
       <h3>Python</h3>
       <p><span>[[Flaws found||Failles trouvées]]</span><svg aria-hidden="true"><rect width="80%" height="100%" rx="6"/></svg><b>[[80%||80 %]]</b></p>
       <p><span>[[False alarms||Fausses alertes]]</span><svg aria-hidden="true"><rect width="38%" height="100%" rx="6"/></svg><b>[[38%||38 %]]</b></p>
-      <p class="caption">[[Averages of the categories of flaws, measured on 28 December 2026 with both engines. A benchmark does not predict the results on your application. *Sample of November 2026, on the previous version of the scan.||Moyennes des catégories de failles, mesurées le 28 décembre 2026 avec les deux moteurs. Un benchmark ne prédit pas les résultats sur votre application. *Échantillon de novembre 2026, sur la version précédente du scan.]]</p>
+      <p class="caption">[[Averages of the categories of flaws, measured on 28 December 2026 with both engines. A benchmark does not predict the results on your application. *Sample of 400 alerts, sorted the same day.||Moyennes des catégories de failles, mesurées le 28 décembre 2026 avec les deux moteurs. Un benchmark ne prédit pas les résultats sur votre application. *Échantillon de 400 alertes, triées le même jour.]]</p>
     </div>
   </div>
 </section>
