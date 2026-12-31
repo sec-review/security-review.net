@@ -1,0 +1,60 @@
+name: Announce a release
+
+# Started by publish.yml of sec-review/security-review once a version is on PyPI and Docker:
+# writes it in src/site.json on dev, and opens the pull request that publishes the website.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Published version (e.g. 15.16.0)"
+        type: string
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: announce
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write # commit on dev
+      pull-requests: write
+      actions: write # start site.yml
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: dev
+          fetch-depth: 0
+      - name: Write the version
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git merge origin/main --no-edit
+          python3 announce.py "$VERSION"
+      - run: python3 -m unittest discover -s tests -t .
+      - run: python3 build.py
+      - name: Commit on dev
+        run: |
+          git diff --quiet -- src/site.json || git commit -m "feat: announce version $VERSION" -- src/site.json
+          git push origin dev
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet origin/main HEAD; then
+            echo "Version $VERSION is already published on the website"
+            exit 0
+          fi
+          # A push made with the workflow token starts no workflow
+          gh workflow run site.yml --ref dev
+          body="Version $VERSION is on PyPI and Docker: ready to merge, which publishes the website."
+          number=$(gh pr list --base main --head dev --state open --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then
+            gh pr comment "$number" --body "$body"
+          else
+            gh pr create --base main --head dev --title "feat: announce version $VERSION" --body "$body"
+          fi
