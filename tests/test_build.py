@@ -1,5 +1,6 @@
 """Contract of the published site: complete in both languages, self-contained."""
 
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -20,6 +21,11 @@ class BuildTest(unittest.TestCase):
             french = {p.relative_to(output / "fr") for p in (output / "fr").rglob("*.html")}
             self.assertEqual(english, french)
             self.assertEqual(len(english), len(list((build.SOURCE / "pages").glob("*.html"))))
+
+    def test_every_news_has_its_version(self) -> None:
+        """News still waiting for their release ("next") are never published."""
+        site = json.loads((build.SOURCE / "site.json").read_text(encoding="utf-8"))
+        self.assertNotIn("next", [item["version"] for item in site["news"]])
 
     def test_check_refuses_a_broken_page(self) -> None:
         """A broken link, an untranslated marker or a third-party resource stops the build."""
