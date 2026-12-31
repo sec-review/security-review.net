@@ -1,16 +1,16 @@
 {
-  "version": "15.11.0",
+  "version": "15.15.0",
   "repository": "https://github.com/sec-review/security-review",
   "vscode": "https://marketplace.visualstudio.com/items?itemName=cyr-ius.security-review",
   "intellij": "https://plugins.jetbrains.com/plugin/37497-security-review",
   "news": [
     {
-      "version": "15.11.0",
-      "text": "[[Codebase scans wait for their turn, one project after the other, and a scan of unchanged files reuses the last result.||Les scans de code attendent leur tour, un projet après l'autre, et un scan de fichiers inchangés reprend le dernier résultat.]]"
+      "version": "15.15.0",
+      "text": "[[A Vulnerabilities page shows which projects use a vulnerable component, and each project gets an estimated risk.||Une page Vulnérabilités montre quels projets utilisent un composant vulnérable, et chaque projet a un risque estimé.]]"
     },
     {
-      "version": "15.10.0",
-      "text": "[[The PDF report for auditors now includes the identity card of the project.||Le rapport PDF pour les auditeurs contient désormais la carte d'identité du projet.]]"
+      "version": "15.14.0",
+      "text": "[[The page of a project describes the application and shows what needs an action.||La page d'un projet décrit l'application et montre ce qui attend une action.]]"
     }
   ]
 }
