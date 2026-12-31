@@ -1,24 +1,16 @@
 {
-  "version": "15.15.0",
+  "version": "15.16.0",
   "repository": "https://github.com/sec-review/security-review",
   "vscode": "https://marketplace.visualstudio.com/items?itemName=cyr-ius.security-review",
   "intellij": "https://plugins.jetbrains.com/plugin/37497-security-review",
   "news": [
     {
-      "version": "next",
+      "version": "15.16.0",
       "text": "[[Import the dependencies of the applications you already deliver from Artifactory, to see which ones are vulnerable.||Importez depuis Artifactory les dépendances des applications déjà livrées, pour voir lesquelles sont vulnérables.]]"
     },
     {
-      "version": "next",
+      "version": "15.16.0",
       "text": "[[Rules and checklists for 13 more web frameworks, from Django and Spring to Next.js and Laravel.||Des règles et des checklists pour 13 frameworks web de plus, de Django et Spring à Next.js et Laravel.]]"
-    },
-    {
-      "version": "15.15.0",
-      "text": "[[A Vulnerabilities page shows which projects use a vulnerable component, and each project gets an estimated risk.||Une page Vulnérabilités montre quels projets utilisent un composant vulnérable, et chaque projet a un risque estimé.]]"
-    },
-    {
-      "version": "15.14.0",
-      "text": "[[The page of a project describes the application and shows what needs an action.||La page d'un projet décrit l'application et montre ce qui attend une action.]]"
     }
   ]
 }
