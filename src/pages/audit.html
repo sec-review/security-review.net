@@ -1,5 +1,5 @@
 <!-- title: [[OWASP, CRA and audit reports – Security Review||OWASP, CRA et rapports d'audit – Security Review]]
-description: [[See each project against the OWASP Top 10:2025 and the Cyber Resilience Act, and export a dated PDF report for your auditors.||Voyez chaque projet face à l'OWASP Top 10:2025 et au Cyber Resilience Act, et exportez un rapport PDF daté pour vos auditeurs.]] -->
+description: [[See each project against the OWASP Top 10:2025 and the Cyber Resilience Act, estimate its risk, and export a dated PDF report for your auditors.||Voyez chaque projet face à l'OWASP Top 10:2025 et au Cyber Resilience Act, estimez son risque et exportez un rapport PDF daté pour vos auditeurs.]] -->
 <section class="page-head">
   <picture class="scene"><source srcset="/img/shield-1200.webp" media="(max-width: 1100px)"><img src="/img/shield-2200.webp" alt="" width="2200" height="1467"></picture>
   <div class="wrap">
@@ -16,11 +16,27 @@ description: [[See each project against the OWASP Top 10:2025 and the Cyber Resi
       <p>[[It says what was reviewed, on which commit and on which date, but also what was not checked.||Il dit ce qui a été relu, sur quel commit et à quelle date, mais aussi ce qui n'a pas été contrôlé.]]</p>
     </div>
     <div class="sheets">
-      <img src="/img/report-summary-{{lang}}.webp" width="900" height="1273" loading="lazy" alt="[[First page: identity of the reviewed code, findings by severity and requirements by state||Première page : identité du code examiné, findings par sévérité et exigences par état]]">
+      <img src="/img/report-summary-{{lang}}.webp" width="900" height="1273" loading="lazy" alt="[[First page: identity of the reviewed code, findings by severity, estimated risk and requirements by state||Première page : identité du code examiné, findings par sévérité, risque estimé et exigences par état]]">
       <img src="/img/report-owasp-{{lang}}.webp" width="900" height="1273" loading="lazy" alt="[[Results for the ten categories of the OWASP Top 10:2025||Résultats pour les dix catégories de l'OWASP Top 10:2025]]">
-      <img src="/img/report-cra-{{lang}}.webp" width="900" height="1273" loading="lazy" alt="[[Results for the requirements of the Cyber Resilience Act||Résultats pour les exigences du Cyber Resilience Act]]">
+      <img src="/img/report-components-{{lang}}.webp" width="900" height="1273" loading="lazy" alt="[[Annex: vulnerable components with their CVE, CVSS score and fixed version||Annexe : composants vulnérables avec leur CVE, leur score CVSS et la version corrective]]">
     </div>
-    <p class="caption below">[[Pages of a report made by the application, with fictitious data. The full example has 8 pages.||Pages d'un rapport créé par l'application, avec des données fictives. L'exemple complet compte 8 pages.]] <a href="/files/security-review-report-example-{{lang}}.pdf">[[Open the example (PDF, 65 KB)||Ouvrir l'exemple (PDF, 65 Ko)]]</a></p>
+    <p class="caption below">[[Pages of a report made by the application, with fictitious data. The full example has 9 pages.||Pages d'un rapport créé par l'application, avec des données fictives. L'exemple complet compte 9 pages.]] <a href="/files/security-review-report-example-{{lang}}.pdf">[[Open the example (PDF, 70 KB)||Ouvrir l'exemple (PDF, 70 Ko)]]</a></p>
+  </div>
+</section>
+
+<section class="band tint" id="risk">
+  <div class="wrap">
+    <div class="intro">
+      <h2>[[The risk, before and after your defences||Le risque, avant et après vos défenses]]</h2>
+      <p>[[Two levels sum up the application, from low to critical. Each one shows what it rests on.||Deux niveaux résument l'application, de faible à critique. Chacun montre sur quoi il repose.]]</p>
+    </div>
+    <dl class="tools">
+      <div><dt>[[Inherent risk||Risque brut]]</dt><dd>[[Who can reach the application, and what a compromise would cost you.||Qui peut atteindre l'application, et ce que vous coûterait une compromission.]]</dd></div>
+      <div><dt>[[Residual risk||Risque résiduel]]</dt><dd>[[Lowered only by proof: recent reviews without a serious finding, then a confirmed authentication and WAF.||Réduit seulement sur preuve : des revues récentes sans finding grave, puis une authentification et un WAF confirmés.]]</dd></div>
+      <div><dt>[[Accepted risk||Risque accepté]]</dt><dd>[[It still counts. Accepting a flaw does not remove it.||Il compte toujours. Accepter une faille ne la supprime pas.]]</dd></div>
+      <div><dt>[[Unknown||Inconnu]]</dt><dd>[[No guess: the page names what a person must confirm.||Pas de supposition : la page nomme ce qu'une personne doit confirmer.]]</dd></div>
+    </dl>
+    <p class="note">[[An AI assistant alone can never make an application look safer. The estimate is indicative: it does not replace a risk assessment.||Un assistant IA seul ne peut jamais faire paraître une application plus sûre. L'estimation est indicative : elle ne remplace pas une analyse de risques.]]</p>
   </div>
 </section>
 
@@ -34,7 +50,7 @@ description: [[See each project against the OWASP Top 10:2025 and the Cyber Resi
     <ul class="ticks">
       <li>[[Never the code, nor its location||Jamais le code, ni son emplacement]]</li>
       <li>[[Never the reason of an accepted risk, nor its approver||Jamais le motif d'un risque accepté, ni son approbateur]]</li>
-      <li>[[The list of findings only if you tick the box||La liste des findings seulement si vous cochez la case]]</li>
+      <li>[[The findings and the vulnerable components only if you tick the box||Les findings et les composants vulnérables seulement si vous cochez la case]]</li>
       <li>[[The URLs of the application only if you tick the box||Les URL de l'application seulement si vous cochez la case]]</li>
     </ul>
   </div>
