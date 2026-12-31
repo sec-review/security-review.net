@@ -50,19 +50,15 @@
       "items": [
         {
           "name": "Python",
-          "text": "[[Pattern rules, OpenGrep data-flow rules and a checklist, FastAPI included.||Règles par motifs, règles OpenGrep de flux de données et checklist, FastAPI compris.]]"
+          "text": "[[Pattern rules, OpenGrep data-flow rules and a checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist.]]"
         },
         {
           "name": "Java",
-          "text": "[[Pattern rules, OpenGrep data-flow rules and a checklist, Spring included.||Règles par motifs, règles OpenGrep de flux de données et checklist, Spring compris.]]"
+          "text": "[[Pattern rules, OpenGrep data-flow rules and a checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist.]]"
         },
         {
           "name": "JavaScript / TypeScript",
           "text": "[[Rules for Node.js back ends and browser code, and a checklist.||Règles pour les back-ends Node.js et le code du navigateur, et une checklist.]]"
-        },
-        {
-          "name": "Angular",
-          "text": "[[Rules and a checklist dedicated to the framework.||Règles et checklist propres au framework.]]"
         },
         {
           "name": "Go",
@@ -87,6 +83,68 @@
         {
           "name": "Kotlin",
           "text": "[[Pattern rules, OpenGrep data-flow rules and a review checklist.||Règles par motifs, règles OpenGrep de flux de données et checklist de revue.]]"
+        }
+      ]
+    },
+    {
+      "id": "frameworks",
+      "name": "Frameworks",
+      "items": [
+        {
+          "name": "Angular",
+          "text": "[[Rules and a checklist dedicated to the framework.||Règles et checklist propres au framework.]]"
+        },
+        {
+          "name": "Django",
+          "text": "[[Rules and a checklist: ORM, permissions of Django REST framework, templates, production settings.||Règles et checklist : ORM, permissions de Django REST framework, templates, réglages de production.]]"
+        },
+        {
+          "name": "Flask",
+          "text": "[[Rules and a checklist: blueprints, client-side session, CSRF, debugger.||Règles et checklist : blueprints, session côté client, CSRF, débogueur.]]"
+        },
+        {
+          "name": "FastAPI",
+          "text": "[[Rules and a checklist: security dependencies, request and response models, tokens.||Règles et checklist : dépendances de sécurité, modèles de requête et de réponse, jetons.]]"
+        },
+        {
+          "name": "Spring",
+          "text": "[[Rules and a checklist: security filter chain, method security, Actuator, data binding.||Règles et checklist : chaîne de filtres, sécurité des méthodes, Actuator, liaison des données.]]"
+        },
+        {
+          "name": "React",
+          "text": "[[Rules and a checklist: injected HTML, links, secrets in the bundle, server rendering.||Règles et checklist : HTML injecté, liens, secrets dans le bundle, rendu serveur.]]"
+        },
+        {
+          "name": "Next.js",
+          "text": "[[Rules and a checklist: Server Actions, middleware, data sent to the browser, shared cache.||Règles et checklist : Server Actions, middleware, données envoyées au navigateur, cache partagé.]]"
+        },
+        {
+          "name": "Vue / Nuxt",
+          "text": "[[Rules and a checklist: v-html, bindings, server routes, public configuration.||Règles et checklist : v-html, liaisons, routes serveur, configuration publique.]]"
+        },
+        {
+          "name": "Express",
+          "text": "[[Rules and a checklist: order of the middlewares, type of the parameters, sessions.||Règles et checklist : ordre des middlewares, type des paramètres, sessions.]]"
+        },
+        {
+          "name": "NestJS",
+          "text": "[[Rules and a checklist: guards, validation of the DTOs, serialization, GraphQL.||Règles et checklist : guards, validation des DTO, sérialisation, GraphQL.]]"
+        },
+        {
+          "name": "ASP.NET Core",
+          "text": "[[Rules and a checklist: pipeline, policies, Blazor, Identity.||Règles et checklist : pipeline, policies, Blazor, Identity.]]"
+        },
+        {
+          "name": "Laravel",
+          "text": "[[Rules and a checklist: policies, Eloquent, Blade, Livewire, application key.||Règles et checklist : policies, Eloquent, Blade, Livewire, clé d'application.]]"
+        },
+        {
+          "name": "Symfony",
+          "text": "[[Rules and a checklist: firewalls, voters, Doctrine, Twig, profiler.||Règles et checklist : firewalls, voters, Doctrine, Twig, profiler.]]"
+        },
+        {
+          "name": "Ruby on Rails",
+          "text": "[[Rules and a checklist: object scope, strong parameters, Active Storage, Action Cable.||Règles et checklist : portée des objets, strong parameters, Active Storage, Action Cable.]]"
         }
       ]
     },
