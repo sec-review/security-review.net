@@ -1,5 +1,5 @@
 {
-  "version": "15.16.0",
+  "version": "15.17.0",
   "repository": "https://github.com/sec-review/security-review",
   "vscode": "https://marketplace.visualstudio.com/items?itemName=cyr-ius.security-review",
   "intellij": "https://plugins.jetbrains.com/plugin/37497-security-review",
